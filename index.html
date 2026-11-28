@@ -25,7 +25,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e6b6b">
 
   <!-- EDIT: The text shown in the browser tab and in search results -->
   <title>Rajat Kumar — Human Body Communication &amp; Wearable Electronics for Digital Health | KAUST</title>
@@ -52,15 +53,22 @@
       --font-body:     system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-headings: Georgia, "Times New Roman", serif;
 
-      --max-width:     1000px;
+      /* SCREEN SIZE
+         The default is a 15-inch laptop (browser window about 1440–1536 px
+         wide). Larger and smaller screens are handled in "RESPONSIVE LAYOUT"
+         at the end of this style block.                                     */
+      --max-width:     1200px;   /* width of the content column on a laptop */
+      --gutter:        2rem;     /* space between the content and the screen edge */
+      --nav-height:    3.1rem;   /* used so headings are not hidden under the menu */
     }
 
     /* ---------- Basic page setup ---------- */
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
-      margin: 0; font-family: var(--font-body); font-size: 1rem; line-height: 1.55;
+      margin: 0; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6;
+      overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
       color: var(--text); background: var(--background);
     }
     h1, h2, h3 { font-family: var(--font-headings); line-height: 1.25; color: var(--heading); }
@@ -72,19 +80,21 @@
 
     .skip-link { position: absolute; left: -9999px; top: 0; background: var(--accent); color: #fff; padding: .5rem .9rem; z-index: 100; }
     .skip-link:focus { left: 1rem; top: 1rem; }
-    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.25rem; }
+    .container { max-width: var(--max-width); margin: 0 auto;
+                 padding: 0 max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left)); }
+    img { max-width: 100%; height: auto; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
     /* ---------- Header ---------- */
     .site-header { background: var(--panel); border-bottom: 1px solid var(--border); }
-    .hero { display: flex; align-items: center; gap: 1.5rem; padding: 1.6rem 0 1.2rem; }
+    .hero { display: flex; align-items: center; gap: 2rem; padding: 2.2rem 0 1.8rem; }
     .hero img {
-      width: 132px; height: 132px; border-radius: 50%; object-fit: cover; border: 3px solid #fff;
+      width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid #fff;
       box-shadow: 0 1px 6px rgba(0,0,0,.12); flex-shrink: 0;
     }
-    .hero h1 { margin: 0; font-size: 2.1rem; }
-    .hero .position { margin: .15rem 0 0; font-size: 1.05rem; font-weight: 600; }
-    .hero .affiliation { margin: .1rem 0 0; color: var(--muted); font-size: .97rem; }
+    .hero h1 { margin: 0; font-size: 2.5rem; }
+    .hero .position { margin: .2rem 0 0; font-size: 1.15rem; font-weight: 600; }
+    .hero .affiliation { margin: .15rem 0 0; color: var(--muted); font-size: 1rem; }
     .quick-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; padding: 0; list-style: none; }
     .quick-links a {
       display: inline-block; text-decoration: none; font-size: .88rem; font-weight: 600;
@@ -96,27 +106,27 @@
 
     .site-nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--border);
                 backdrop-filter: saturate(150%) blur(6px); }
-    .site-nav ul { list-style: none; margin: 0 auto; padding: .45rem 1.25rem; max-width: var(--max-width);
-                   display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; }
-    .site-nav a { text-decoration: none; font-weight: 600; font-size: .92rem; color: var(--text); }
+    .site-nav ul { list-style: none; margin: 0 auto; padding: .6rem var(--gutter); max-width: var(--max-width);
+                   display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; }
+    .site-nav a { text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--text); white-space: nowrap; }
     .site-nav a:hover { color: var(--accent); }
 
     /* ---------- Sections ---------- */
-    main section { padding: 1.5rem 0 1.1rem; border-bottom: 1px solid var(--border); scroll-margin-top: 3rem; }
+    main section { padding: 2rem 0 1.5rem; border-bottom: 1px solid var(--border); scroll-margin-top: var(--nav-height); }
     main section:last-of-type { border-bottom: none; }
-    main h2 { margin: 0 0 .7rem; font-size: 1.45rem; }
+    main h2 { margin: 0 0 .9rem; font-size: 1.65rem; }
     main h2::after { content: ""; display: block; width: 2.5rem; height: 3px; background: var(--accent); margin-top: .3rem; }
     h3 { font-size: 1.05rem; margin: .9rem 0 .35rem; }
     .lead { font-size: 1.04rem; }
     .meta { color: var(--muted); font-size: .92rem; }
 
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
 
     .tag-list { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem; }
     .tag-list li { background: var(--accent-soft); color: var(--accent-dark); border-radius: 999px; padding: .1rem .65rem; font-size: .86rem; font-weight: 500; }
 
-    .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-top: .6rem; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; padding: .75rem .95rem; }
+    .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: .8rem 0 .4rem; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; padding: 1rem 1.2rem; }
     .card h3 { margin: 0 0 .25rem; font-size: 1.02rem; }
     .card p { margin: 0; font-size: .95rem; }
 
@@ -157,7 +167,7 @@
     #pub-summary { margin: 0 0 .2rem; }
     .pub-group h3 { font-size: 1.08rem; margin: 1rem 0 .4rem; }
     .pub-list { list-style: none; padding: 0; margin: 0; }
-    .pub-list li { display: grid; grid-template-columns: 3rem 1fr; gap: .4rem; margin: 0 0 .55rem; font-size: .96rem; }
+    .pub-list li { display: grid; grid-template-columns: 3.2rem 1fr; gap: .5rem; margin: 0 0 .7rem; font-size: 1rem; }
     .pub-label { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
     .pub-body .me { color: var(--accent); font-weight: 700; }
     .pub-body .venue { font-style: italic; }
@@ -173,18 +183,108 @@
     .site-footer { text-align: center; color: var(--muted); font-size: .86rem; padding: 1rem 0 1.4rem; border-top: 1px solid var(--border); }
     .site-footer p { margin: 0; }
 
-    @media (max-width: 760px) {
-      .two-col, .card-grid { grid-template-columns: 1fr; }
+    /* ==========================================================
+       RESPONSIVE LAYOUT
+       Default (no media query above) = 15-inch laptop, 1280–1919 px.
+       Each block below adjusts the page for one kind of screen.
+       ========================================================== */
+
+    /* Large desktop monitors and 4K screens (1920 px and wider) */
+    @media (min-width: 1920px) {
+      :root { --max-width: 1360px; --gutter: 2.5rem; }
+      html { font-size: 112.5%; }               /* 18 px base text */
     }
-    @media (max-width: 600px) {
-      .hero { flex-direction: column; text-align: center; padding-top: 1.3rem; gap: .9rem; }
-      .hero img { width: 110px; height: 110px; }
+
+    /* Small laptops (13–14 inch) and iPad Pro landscape: 1024–1279 px */
+    @media (max-width: 1279px) {
+      :root { --max-width: 1080px; --gutter: 1.75rem; }
+      .hero img { width: 136px; height: 136px; }
+      .hero h1 { font-size: 2.25rem; }
+    }
+
+    /* iPad / tablets in portrait, small laptop windows: 768–1023 px */
+    @media (max-width: 1023px) {
+      :root { --max-width: 100%; --gutter: 1.5rem; }
+      body { font-size: 1rem; }
+      .hero { gap: 1.5rem; padding: 1.8rem 0 1.4rem; }
+      .hero img { width: 120px; height: 120px; }
+      .hero h1 { font-size: 2rem; }
+      .two-col { gap: 0 2rem; }
+      .site-nav ul { gap: .2rem 1.1rem; }
+      main section { padding: 1.6rem 0 1.2rem; }
+      main h2 { font-size: 1.5rem; }
+    }
+
+    /* Large phones in landscape, iPad mini split screen: below 768 px */
+    @media (max-width: 767px) {
+      :root { --gutter: 1.1rem; --nav-height: 2.9rem; }
+      .two-col, .card-grid { grid-template-columns: 1fr; }
+      /* menu becomes one swipeable row instead of several wrapped lines */
+      .site-nav ul { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+                     scrollbar-width: none; gap: 0 1.2rem; padding-top: .7rem; padding-bottom: .7rem; }
+      .site-nav ul::-webkit-scrollbar { display: none; }
+      .site-nav ul { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+                             mask-image: linear-gradient(to right, #000 85%, transparent); }
+      .metrics { gap: .2rem .9rem; }
+    }
+
+    /* Phones in portrait: below 600 px */
+    @media (max-width: 599px) {
+      body { font-size: .98rem; line-height: 1.55; }
+      .hero { flex-direction: column; text-align: center; padding-top: 1.4rem; gap: .9rem; }
+      .hero img { width: 112px; height: 112px; }
       .hero h1 { font-size: 1.8rem; }
+      .hero .position { font-size: 1.02rem; }
+      .hero .affiliation { font-size: .92rem; }
       .quick-links { justify-content: center; }
-      .site-nav ul { gap: .15rem .85rem; }
       .timeline li { grid-template-columns: 1fr; gap: 0; }
       .pub-list li { grid-template-columns: 1fr; gap: 0; }
+      main section { padding: 1.3rem 0 1rem; }
+      main h2 { font-size: 1.35rem; }
+      .contact-row .button { display: block; text-align: center; margin: 0 0 .4rem; }
+      .contact-row span { display: block; text-align: center; }
+
+      /* Talks table turns into stacked cards so nothing scrolls sideways */
+      .table-talks { min-width: 0; }
+      .table-talks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .table-talks, .table-talks tbody, .table-talks tr, .table-talks td, .table-talks th { display: block; width: auto; }
+      .table-talks tbody tr { padding: .55rem 0; border-bottom: 1px dashed var(--border); }
+      .table-talks tbody tr:last-child { border-bottom: none; }
+      .table-talks tbody td, .table-talks tbody th { border: none; padding: .05rem 0; }
+      .table-talks .col-year-cell, .table-talks .col-place-cell { display: inline; color: var(--muted); font-size: .88rem; }
+      .table-talks .col-place-cell::before { content: "\00a0· "; }
+      .table-talks tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; }
+      .table-talks tbody th { order: -2; flex-basis: 100%; }
+      .table-talks .col-year-cell { order: -1; }
+      .table-talks .col-place-cell { order: 0; }
+      .table-talks tbody td:not(.col-year-cell):not(.col-place-cell) { order: 1; flex-basis: 100%; margin-top: .15rem; }
     }
+
+    /* Very small phones (iPhone SE, older Android): below 380 px */
+    @media (max-width: 379px) {
+      :root { --gutter: .85rem; }
+      .hero h1 { font-size: 1.6rem; }
+      .quick-links a { font-size: .82rem; padding: .2rem .55rem; }
+    }
+
+    /* Phones held sideways (short screens): keep the sticky menu thin */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .hero { padding: 1rem 0 .8rem; }
+      .hero img { width: 90px; height: 90px; }
+      .site-nav ul { padding-top: .35rem; padding-bottom: .35rem; }
+    }
+
+    /* Touch screens (phones, iPads): bigger tap targets, no sticky hover colours */
+    @media (pointer: coarse) {
+      .quick-links a { padding: .45rem .85rem; }
+      .site-nav a { display: inline-block; padding: .25rem 0; }
+      .link-list a, .pub-body summary { display: inline-block; padding: .2rem 0; }
+    }
+    @media (hover: none) {
+      .quick-links a:hover { background: #fff; color: var(--accent); }
+      .quick-links a.primary:hover { background: var(--accent); color: #fff; }
+    }
+
     @media print {
       .site-nav, .skip-link, .quick-links, .pub-body details { display: none; }
       main section { break-inside: avoid; }
@@ -221,7 +321,7 @@
             <li><a href="https://orcid.org/0000-0002-8049-4092">ORCID</a></li>
             <li><a href="https://www.researchgate.net/profile/Rajat-Kumar-70">ResearchGate</a></li>
             <li><a href="https://linkedin.com/in/rajat-kumar">LinkedIn</a></li>
-            <li><a href="https://github.com/rajatkumarx">GitHub</a></li>
+            <li><a href="https://github.com/rajatkumarx/">GitHub</a></li>
           </ul>
         </div>
       </div>
@@ -431,52 +531,58 @@
           </thead>
           <tbody>
             <tr>
-              <td class="muted">2026</td>
+              <td class="muted col-year-cell" data-label="Year">2026</td>
               <th scope="row">Open Medical Day</th>
               <td>Live demonstration of human body communication prototypes and body-integrated sensing.</td>
-              <td class="nowrap">KAUST</td>
+              <td class="nowrap col-place-cell" data-label="Location">KAUST</td>
             </tr>
             <tr>
-              <td class="muted">2025</td>
+              <td class="muted col-year-cell" data-label="Year">2025</td>
               <th scope="row">Global Health Exhibition</th>
               <td>Four-day exhibit of human body communication research at the Kingdom's largest health event.</td>
-              <td class="nowrap">Riyadh</td>
+              <td class="nowrap col-place-cell" data-label="Location">Riyadh</td>
             </tr>
             <tr>
-              <td class="muted">2025</td>
+              <td class="muted col-year-cell" data-label="Year">2025</td>
               <th scope="row">KCSH Conference: Shaping the Future of Smart Health</th>
               <td>Poster, <em>“Sensor Integration via Human Body Communication for Smart Health Monitoring,”</em> and live prototype demonstration.</td>
-              <td class="nowrap">KAUST</td>
+              <td class="nowrap col-place-cell" data-label="Location">KAUST</td>
             </tr>
             <tr>
-              <td class="muted">2025</td>
+              <td class="muted col-year-cell" data-label="Year">2025</td>
               <th scope="row">Future of Semiconductor Forum</th>
               <td>Poster, <em>“Silicon Meets Skin: Mixed-Signal Transceivers Powering the Internet of Bodies Revolution.”</em></td>
-              <td class="nowrap">KAUST</td>
+              <td class="nowrap col-place-cell" data-label="Location">KAUST</td>
             </tr>
             <tr>
-              <td class="muted">2025</td>
+              <td class="muted col-year-cell" data-label="Year">2025</td>
               <th scope="row">Brain Awareness Week</th>
               <td>Poster, <em>“SPARK: Social and Personal Adaptive Response Kit — Igniting Child Development with AI and Sensor Technology,”</em> with live demonstration.</td>
-              <td class="nowrap">KAUST</td>
+              <td class="nowrap col-place-cell" data-label="Location">KAUST</td>
             </tr>
             <tr>
-              <td class="muted">2023</td>
+              <td class="muted col-year-cell" data-label="Year">2024</td>
+              <th scope="row">6G Summit</th>
+              <td>Attended technical sessions on next-generation wireless systems, with a focus on body-area and ubiquitous networks.</td>
+              <td class="nowrap col-place-cell" data-label="Location">KAUST</td>
+            </tr>
+            <tr>
+              <td class="muted col-year-cell" data-label="Year">2023</td>
               <th scope="row">IEEE 5NANO</th>
               <td>Three presentations on spintronics-based circuit design and energy-efficient smart coating technologies.</td>
-              <td class="nowrap">Kerala, India</td>
+              <td class="nowrap col-place-cell" data-label="Location">Kerala, India</td>
             </tr>
             <tr>
-              <td class="muted">2023</td>
+              <td class="muted col-year-cell" data-label="Year">2023</td>
               <th scope="row">IEEE Smart Mobility</th>
               <td>Co-managed an exhibition booth on AI- and radar-based smart mobility technologies.</td>
-              <td class="nowrap">KAUST</td>
+              <td class="nowrap col-place-cell" data-label="Location">KAUST</td>
             </tr>
             <tr>
-              <td class="muted">2022</td>
+              <td class="muted col-year-cell" data-label="Year">2022</td>
               <th scope="row">IEEE APCCAS</th>
               <td>Presentation on hardware Trojans using spin–orbit torque-assisted magnetic tunnel junctions for high-speed digital circuits.</td>
-              <td class="nowrap">Shenzhen, China</td>
+              <td class="nowrap col-place-cell" data-label="Location">Shenzhen, China</td>
             </tr>
           </tbody>
         </table>
@@ -524,8 +630,9 @@
           <!-- EDIT: MEMBERSHIPS -->
           <h3>Memberships</h3>
           <ul>
-            <li><strong>IEEE</strong>, Graduate Student Member (since 2022) — Circuits and Systems Society; Communications Society;
-                Engineering in Medicine and Biology Society; Sensors Council; Young Professionals</li>
+            <li><strong>IEEE</strong>, Graduate Student Member (since 2022) — Circuits and Systems Society (2022);
+                Young Professionals (2024); Communications Society, Engineering in Medicine and Biology Society,
+                and Sensors Council (2025)</li>
             <li><strong>Optica</strong>, Graduate Student Member (since 2023)</li>
           </ul>
         </div>
@@ -540,8 +647,10 @@
       <p>I am happy to hear about research collaborations, speaking invitations and questions about my work.</p>
 
       <!-- EDIT: YOUR EMAIL — change it in BOTH places on the next line -->
-      <p><a class="button" href="mailto:rajat.kumar@kaust.edu.sa">Email me</a>
+      <p class="contact-row"><a class="button" href="mailto:rajat.kumar@kaust.edu.sa">Email me</a>
          <span>rajat.kumar@kaust.edu.sa</span></p>
+      <!-- EDIT: PERSONAL EMAIL (from the CV) -->
+      <p class="meta">Personal email: <a href="mailto:in.kumarrajat@gmail.com">in.kumarrajat@gmail.com</a></p>
 
       <!-- EDIT: LOCATION (city level only — never a home address) -->
       <p class="meta">CEMSE Division, King Abdullah University of Science and Technology (KAUST), Thuwal 23955, Saudi Arabia</p>
@@ -552,7 +661,7 @@
         <li><a href="https://orcid.org/0000-0002-8049-4092">ORCID 0000-0002-8049-4092</a></li>
         <li><a href="https://www.researchgate.net/profile/Rajat-Kumar-70">ResearchGate</a></li>
         <li><a href="https://linkedin.com/in/rajat-kumar">LinkedIn</a></li>
-        <li><a href="https://github.com/rajatkumarx">GitHub</a></li>
+        <li><a href="https://github.com/rajatkumarx/">GitHub</a></li>
       </ul>
     </section>
 
