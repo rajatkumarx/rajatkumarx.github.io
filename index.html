@@ -1,291 +1,267 @@
 <!DOCTYPE html>
-<!--
-  ============================================================
-  RAJAT KUMAR — PERSONAL WEBSITE  (one file: HTML + CSS + a small script)
-  ============================================================
-  FILES THIS PAGE USES (all must sit next to index.html, same folder):
-    index.html          this file
-    profile-photo.svg   placeholder photo (replace with your own, see guide 4.13)
-    cv.pdf              your CV exported from Overleaf (upload it yourself)
-    articles.bib        ┐
-    inproceedings.bib   ├ your Overleaf BibTeX files, uploaded unchanged.
-    misc.bib            ┘ The Publications section is built from them
-                          automatically every time someone opens the page.
-
-  HOW THIS FILE IS ORGANISED
-    1. <head>     page title, description, all styling (CSS)
-    2. <header>   photo, name, position, quick links, navigation menu
-    3. <main>     one <section> per part of the page
-    4. <footer>   copyright line
-    5. <script>   reads the .bib files and draws the publication list
-
-  Search for "EDIT:" to jump between the places you are expected to change.
-  ============================================================
--->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0e6b6b">
-
-  <!-- EDIT: The text shown in the browser tab and in search results -->
+  <meta name="theme-color" content="#ffffff">
   <title>Rajat Kumar — Human Body Communication &amp; Wearable Electronics for Digital Health | KAUST</title>
-
-  <!-- EDIT: A one-sentence summary of you (used by search engines) -->
   <meta name="description" content="Rajat Kumar is a researcher in Electrical and Computer Engineering at KAUST working on human body communication, low-power wearable electronics for digital health, and hardware security.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
   <style>
-    /* ==========================================================
-       EDIT: COLOURS AND FONTS
-       Change the values below to restyle the whole website.
-       ========================================================== */
     :root {
-      --accent:        #0e6b6b;  /* links, buttons, your name in papers   */
-      --accent-dark:   #094c4c;  /* button colour when hovered             */
-      --accent-soft:   #e4f0f0;  /* light background for tags              */
-      --heading:       #13202b;  /* section heading colour                 */
-      --text:          #1d232a;  /* main text colour                       */
-      --muted:         #5a6570;  /* dates, small grey text                 */
-      --background:    #ffffff;  /* page background                        */
-      --panel:         #f5f7f8;  /* background of header and cards         */
-      --border:        #dde3e6;  /* thin lines                             */
+      --brown:       #bf8040;
+      --brown-dark:  #8c5a26;
+      --brown-soft:  #f7efe6;
+      --green:       #0e6b6b;
+      --green-dark:  #094c4c;
+      --teal:        #008080;
+      --text:        #1a1a1a;
+      --heading:     #111111;
+      --muted:       #666666;
+      --background:  #ffffff;
+      --panel:       #f6f6f6;
+      --metrics:     #e3e3e3;
+      --border:      #dcdcdc;
 
-      --font-body:     system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-headings: Georgia, "Times New Roman", serif;
+      --font-body:     Carlito, Calibri, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-headings: Caladea, Cambria, Georgia, "Times New Roman", serif;
 
-      /* SCREEN SIZE
-         The default is a 15-inch laptop (browser window about 1440–1536 px
-         wide). Larger and smaller screens are handled in "RESPONSIVE LAYOUT"
-         at the end of this style block.                                     */
-      --max-width:     1200px;   /* width of the content column on a laptop */
-      --gutter:        2rem;     /* space between the content and the screen edge */
-      --nav-height:    3.1rem;   /* used so headings are not hidden under the menu */
+      --max-width:  70rem;
+      --gutter:     2rem;
+      --nav-height: 3.2rem;
     }
 
-    /* ---------- Basic page setup ---------- */
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html {
+      font-size: clamp(15px, calc(14.2px + 0.195vw), 17.5px);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
-      margin: 0; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6;
-      overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
+      margin: 0; font-family: var(--font-body); font-size: 1rem; line-height: 1.6;
       color: var(--text); background: var(--background);
+      overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
     }
     h1, h2, h3 { font-family: var(--font-headings); line-height: 1.25; color: var(--heading); }
     p { margin: 0 0 .6rem; }
     ul { margin: 0 0 .6rem; }
-    a { color: var(--accent); text-underline-offset: 2px; }
-    a:hover { color: var(--accent-dark); }
-    a:focus-visible, .button:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-
-    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--accent); color: #fff; padding: .5rem .9rem; z-index: 100; }
-    .skip-link:focus { left: 1rem; top: 1rem; }
-    .container { max-width: var(--max-width); margin: 0 auto;
-                 padding: 0 max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left)); }
     img { max-width: 100%; height: auto; }
-    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    a { color: var(--green); text-underline-offset: 2px; }
+    a:hover { color: var(--green-dark); }
+    a:focus-visible, .button:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 
-    /* ---------- Header ---------- */
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--green); color: #fff; padding: .5rem .9rem; z-index: 100; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .container {
+      max-width: var(--max-width); margin: 0 auto;
+      padding: 0 max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
+    }
+
     .site-header { background: var(--panel); border-bottom: 1px solid var(--border); }
     .hero { display: flex; align-items: center; gap: 2rem; padding: 2.2rem 0 1.8rem; }
     .hero img {
-      width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid #fff;
+      width: 9rem; height: 9rem; border-radius: 50%; object-fit: cover; border: 3px solid #fff;
       box-shadow: 0 1px 6px rgba(0,0,0,.12); flex-shrink: 0;
     }
     .hero h1 { margin: 0; font-size: 2.5rem; }
     .hero .position { margin: .2rem 0 0; font-size: 1.15rem; font-weight: 600; }
-    .hero .affiliation { margin: .15rem 0 0; color: var(--muted); font-size: 1rem; }
-    .quick-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; padding: 0; list-style: none; }
+    .hero .affiliation { margin: .15rem 0 0; color: var(--muted); }
+    .quick-links { display: flex; flex-wrap: wrap; gap: .45rem; margin: .85rem 0 0; padding: 0; list-style: none; }
     .quick-links a {
-      display: inline-block; text-decoration: none; font-size: .88rem; font-weight: 600;
-      border: 1px solid var(--accent); border-radius: 6px; padding: .22rem .7rem; background: #fff;
+      display: inline-block; text-decoration: none; font-size: .9rem; font-weight: 600;
+      border: 1px solid var(--green); border-radius: 6px; padding: .25rem .75rem; background: #fff;
     }
-    .quick-links a:hover { background: var(--accent); color: #fff; }
-    .quick-links a.primary { background: var(--accent); color: #fff; }
-    .quick-links a.primary:hover { background: var(--accent-dark); }
+    .quick-links a:hover { background: var(--green); color: #fff; }
+    .quick-links a.primary { background: var(--green); color: #fff; }
+    .quick-links a.primary:hover { background: var(--green-dark); border-color: var(--green-dark); }
 
-    .site-nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--border);
-                backdrop-filter: saturate(150%) blur(6px); }
-    .site-nav ul { list-style: none; margin: 0 auto; padding: .6rem var(--gutter); max-width: var(--max-width);
-                   display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; }
+    .site-nav {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border); backdrop-filter: saturate(150%) blur(6px);
+    }
+    .site-nav ul {
+      list-style: none; margin: 0 auto; padding: .65rem var(--gutter); max-width: var(--max-width);
+      display: flex; flex-wrap: wrap; gap: .2rem 1.6rem;
+    }
     .site-nav a { text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--text); white-space: nowrap; }
-    .site-nav a:hover { color: var(--accent); }
+    .site-nav a:hover { color: var(--green); }
 
-    /* ---------- Sections ---------- */
-    main section { padding: 2rem 0 1.5rem; border-bottom: 1px solid var(--border); scroll-margin-top: var(--nav-height); }
-    main section:last-of-type { border-bottom: none; }
-    main h2 { margin: 0 0 .9rem; font-size: 1.65rem; }
-    main h2::after { content: ""; display: block; width: 2.5rem; height: 3px; background: var(--accent); margin-top: .3rem; }
-    h3 { font-size: 1.05rem; margin: .9rem 0 .35rem; }
-    .lead { font-size: 1.04rem; }
-    .meta { color: var(--muted); font-size: .92rem; }
+    main section { padding: 2rem 0 1.5rem; scroll-margin-top: var(--nav-height); }
+    main h2 {
+      margin: 0 0 1rem; padding-bottom: .3rem; font-size: 1.5rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .04em; color: var(--brown);
+      border-bottom: 1px solid var(--brown);
+    }
+    h3 { font-size: 1.15rem; font-weight: 700; margin: 1.1rem 0 .5rem; }
+    .lead { font-size: 1.05rem; }
+    .meta { color: var(--muted); font-size: .93rem; }
 
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
+    .two-col > div > h3:first-child { margin-top: 0; }
 
-    .tag-list { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem; }
-    .tag-list li { background: var(--accent-soft); color: var(--accent-dark); border-radius: 999px; padding: .1rem .65rem; font-size: .86rem; font-weight: 500; }
+    .tag-list { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tag-list li {
+      background: var(--brown-soft); color: var(--brown-dark); border: 1px solid #ead8c4;
+      border-radius: 999px; padding: .1rem .7rem; font-size: .88rem; font-weight: 600;
+    }
 
-    .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: .8rem 0 .4rem; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; padding: 1rem 1.2rem; }
-    .card h3 { margin: 0 0 .25rem; font-size: 1.02rem; }
-    .card p { margin: 0; font-size: .95rem; }
+    .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: .9rem 0 .4rem; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--brown); border-radius: 6px; padding: 1rem 1.2rem; }
+    .card h3 { margin: 0 0 .3rem; font-size: 1.1rem; }
+    .card p { margin: 0; font-size: .96rem; }
 
-    /* ---------- News and timeline lists (date in a narrow left column) ---------- */
     .timeline { list-style: none; padding: 0; margin: 0; }
-    .timeline li { display: grid; grid-template-columns: 6.2rem 1fr; gap: .75rem; padding: .32rem 0; border-bottom: 1px dashed var(--border); }
+    .timeline li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .9rem; padding: .4rem 0; border-bottom: 1px dashed var(--border); }
     .timeline li:last-child { border-bottom: none; }
-    .timeline .when { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: .05rem; }
-    .timeline .what strong { font-weight: 600; }
+    .timeline .when { color: var(--muted); font-size: .92rem; font-style: italic; font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: .05rem; }
+    .timeline .what strong { font-weight: 700; }
     .timeline .what .meta { display: block; }
 
-    /* ---------- Tables ---------- */
-    .table-wrap { overflow-x: auto; margin: .3rem 0 .4rem; -webkit-overflow-scrolling: touch; }
-    .cv-table { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.45; }
-    .cv-table th, .cv-table td { padding: .38rem .55rem; text-align: left; vertical-align: top; }
-    .cv-table thead th { background: var(--panel); border-bottom: 1px solid var(--border); font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+    .table-wrap { overflow-x: auto; margin: .3rem 0 .6rem; -webkit-overflow-scrolling: touch; }
+    .cv-table { width: 100%; border-collapse: collapse; font-size: .96rem; line-height: 1.45; }
+    .cv-table th, .cv-table td { padding: .45rem .6rem; text-align: left; vertical-align: top; }
+    .cv-table thead th {
+      border-bottom: 1px solid var(--text); font-size: .9rem; font-weight: 700; color: var(--heading);
+    }
     .cv-table tbody td, .cv-table tbody th { border-bottom: 1px dashed var(--border); }
     .cv-table tbody tr:last-child td, .cv-table tbody tr:last-child th { border-bottom: none; }
-    .cv-table tbody th { font-weight: 600; }
+    .cv-table tbody th { font-weight: 700; }
     .cv-table .nowrap { white-space: nowrap; }
-    .cv-table .muted { color: var(--muted); }
+    .cv-table .muted { color: var(--muted); font-style: italic; }
     .table-talks { min-width: 640px; }
-    .table-talks .col-year { width: 4rem; }
+    .table-talks .col-year { width: 4.2rem; }
     .table-talks .col-event { width: 26%; }
-    .table-talks .col-place { width: 9.5rem; }
+    .table-talks .col-place { width: 10rem; }
 
     .button {
-      display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
-      padding: .5rem 1.05rem; border-radius: 6px; margin: .15rem .5rem .15rem 0;
+      display: inline-block; background: var(--green); color: #fff; text-decoration: none; font-weight: 600;
+      padding: .55rem 1.1rem; border-radius: 6px; margin: .15rem .6rem .15rem 0;
     }
-    .button:hover { background: var(--accent-dark); color: #fff; }
-    .link-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+    .button:hover { background: var(--green-dark); color: #fff; }
+    .link-list { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
 
-    /* ---------- Publications (filled in by the script) ---------- */
-    .metrics { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; background: var(--panel); border: 1px solid var(--border);
-               border-radius: 6px; padding: .45rem .85rem; margin: 0 0 .3rem; font-weight: 600; font-size: .93rem; }
+    .metrics {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.4rem; background: var(--metrics);
+      border-radius: 4px; padding: .5rem .95rem; margin: 0 0 .4rem; font-weight: 700; font-size: .95rem;
+    }
     .metrics span { white-space: nowrap; }
-    #pub-summary { margin: 0 0 .2rem; }
-    .pub-group h3 { font-size: 1.08rem; margin: 1rem 0 .4rem; }
+    #pub-summary { font-weight: 600; }
+    .pub-group { margin-top: 1.6rem; }
+    .pub-group h3 {
+      display: flex; align-items: baseline; gap: .6rem;
+      margin: 0 0 .9rem; padding: .45rem .8rem; font-size: 1.25rem; color: var(--heading);
+      background: var(--panel); border-left: 4px solid var(--brown); border-radius: 0 4px 4px 0;
+    }
+    .pub-group h3 .count { font-family: var(--font-body); font-size: .85rem; font-weight: 600; color: var(--muted); }
     .pub-list { list-style: none; padding: 0; margin: 0; }
-    .pub-list li { display: grid; grid-template-columns: 3.2rem 1fr; gap: .5rem; margin: 0 0 .7rem; font-size: 1rem; }
+    .pub-list li { display: grid; grid-template-columns: 3.3rem 1fr; gap: .5rem; margin: 0 0 .75rem; font-size: 1rem; }
     .pub-label { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .pub-body .me { color: var(--accent); font-weight: 700; }
+    .pub-body .me { color: var(--teal); font-weight: 700; }
     .pub-body .venue { font-style: italic; }
-    .badge { display: inline-block; font-size: .76rem; font-weight: 600; background: #fff4d6; color: #5c4400;
-             border: 1px solid #e8d18f; border-radius: 999px; padding: 0 .5rem; margin-left: .2rem; white-space: nowrap; }
-    .pub-body details { display: inline; font-size: .85rem; margin-left: .3rem; }
-    .pub-body summary { cursor: pointer; color: var(--accent); display: inline; }
+    .badge {
+      display: inline-block; font-size: .78rem; font-weight: 600; background: #fff4d6; color: #5c4400;
+      border: 1px solid #e8d18f; border-radius: 999px; padding: 0 .5rem; margin-left: .2rem; white-space: nowrap;
+    }
+    .pub-body details { display: inline; font-size: .86rem; margin-left: .3rem; }
+    .pub-body summary { cursor: pointer; color: var(--green); display: inline; }
     .pub-body details[open] { display: block; margin-top: .2rem; }
-    .pub-body pre { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: .5rem .7rem;
-                    overflow-x: auto; font-size: .78rem; line-height: 1.4; white-space: pre; margin: .25rem 0 0; }
+    .pub-body pre {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: .5rem .7rem;
+      overflow-x: auto; font-size: .8rem; line-height: 1.4; white-space: pre; margin: .25rem 0 0;
+    }
     .notice { background: #fff4d6; border: 1px solid #e8d18f; color: #5c4400; border-radius: 6px; padding: .6rem .9rem; }
 
-    .site-footer { text-align: center; color: var(--muted); font-size: .86rem; padding: 1rem 0 1.4rem; border-top: 1px solid var(--border); }
+    .site-footer { text-align: center; color: var(--muted); font-size: .88rem; padding: 1.1rem 0 1.5rem; border-top: 1px solid var(--border); }
     .site-footer p { margin: 0; }
 
-    /* ==========================================================
-       RESPONSIVE LAYOUT
-       Default (no media query above) = 15-inch laptop, 1280–1919 px.
-       Each block below adjusts the page for one kind of screen.
-       ========================================================== */
-
-    /* Large desktop monitors and 4K screens (1920 px and wider) */
-    @media (min-width: 1920px) {
-      :root { --max-width: 1360px; --gutter: 2.5rem; }
-      html { font-size: 112.5%; }               /* 18 px base text */
-    }
-
-    /* Small laptops (13–14 inch) and iPad Pro landscape: 1024–1279 px */
     @media (max-width: 1279px) {
-      :root { --max-width: 1080px; --gutter: 1.75rem; }
-      .hero img { width: 136px; height: 136px; }
-      .hero h1 { font-size: 2.25rem; }
+      :root { --gutter: 1.75rem; }
+      .hero h1 { font-size: 2.3rem; }
     }
 
-    /* iPad / tablets in portrait, small laptop windows: 768–1023 px */
     @media (max-width: 1023px) {
       :root { --max-width: 100%; --gutter: 1.5rem; }
-      body { font-size: 1rem; }
       .hero { gap: 1.5rem; padding: 1.8rem 0 1.4rem; }
-      .hero img { width: 120px; height: 120px; }
-      .hero h1 { font-size: 2rem; }
+      .hero img { width: 7.5rem; height: 7.5rem; }
+      .hero h1 { font-size: 2.1rem; }
       .two-col { gap: 0 2rem; }
       .site-nav ul { gap: .2rem 1.1rem; }
-      main section { padding: 1.6rem 0 1.2rem; }
-      main h2 { font-size: 1.5rem; }
+      main section { padding: 1.7rem 0 1.2rem; }
+      main h2 { font-size: 1.4rem; }
     }
 
-    /* Large phones in landscape, iPad mini split screen: below 768 px */
     @media (max-width: 767px) {
       :root { --gutter: 1.1rem; --nav-height: 2.9rem; }
       .two-col, .card-grid { grid-template-columns: 1fr; }
-      /* menu becomes one swipeable row instead of several wrapped lines */
-      .site-nav ul { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-                     scrollbar-width: none; gap: 0 1.2rem; padding-top: .7rem; padding-bottom: .7rem; }
+      .two-col > div + div > h3:first-child { margin-top: 1.1rem; }
+      .site-nav ul {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        gap: 0 1.2rem; padding-top: .7rem; padding-bottom: .7rem;
+        -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+                mask-image: linear-gradient(to right, #000 85%, transparent);
+      }
       .site-nav ul::-webkit-scrollbar { display: none; }
-      .site-nav ul { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
-                             mask-image: linear-gradient(to right, #000 85%, transparent); }
       .metrics { gap: .2rem .9rem; }
     }
 
-    /* Phones in portrait: below 600 px */
     @media (max-width: 599px) {
-      body { font-size: .98rem; line-height: 1.55; }
+      body { line-height: 1.55; }
       .hero { flex-direction: column; text-align: center; padding-top: 1.4rem; gap: .9rem; }
-      .hero img { width: 112px; height: 112px; }
-      .hero h1 { font-size: 1.8rem; }
-      .hero .position { font-size: 1.02rem; }
-      .hero .affiliation { font-size: .92rem; }
+      .hero img { width: 7rem; height: 7rem; }
+      .hero h1 { font-size: 1.85rem; }
+      .hero .position { font-size: 1.03rem; }
+      .hero .affiliation { font-size: .93rem; }
       .quick-links { justify-content: center; }
       .timeline li { grid-template-columns: 1fr; gap: 0; }
       .pub-list li { grid-template-columns: 1fr; gap: 0; }
-      main section { padding: 1.3rem 0 1rem; }
-      main h2 { font-size: 1.35rem; }
+      .pub-group h3 { display: block; font-size: 1.12rem; }
+      main section { padding: 1.4rem 0 1rem; }
+      main h2 { font-size: 1.25rem; }
       .contact-row .button { display: block; text-align: center; margin: 0 0 .4rem; }
       .contact-row span { display: block; text-align: center; }
 
-      /* Talks table turns into stacked cards so nothing scrolls sideways */
       .table-talks { min-width: 0; }
       .table-talks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-      .table-talks, .table-talks tbody, .table-talks tr, .table-talks td, .table-talks th { display: block; width: auto; }
-      .table-talks tbody tr { padding: .55rem 0; border-bottom: 1px dashed var(--border); }
+      .table-talks, .table-talks tbody, .table-talks td, .table-talks th { display: block; width: auto; }
+      .table-talks tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; padding: .6rem 0; border-bottom: 1px dashed var(--border); }
       .table-talks tbody tr:last-child { border-bottom: none; }
       .table-talks tbody td, .table-talks tbody th { border: none; padding: .05rem 0; }
-      .table-talks .col-year-cell, .table-talks .col-place-cell { display: inline; color: var(--muted); font-size: .88rem; }
-      .table-talks .col-place-cell::before { content: "\00a0· "; }
-      .table-talks tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; }
       .table-talks tbody th { order: -2; flex-basis: 100%; }
-      .table-talks .col-year-cell { order: -1; }
-      .table-talks .col-place-cell { order: 0; }
-      .table-talks tbody td:not(.col-year-cell):not(.col-place-cell) { order: 1; flex-basis: 100%; margin-top: .15rem; }
+      .table-talks .year { order: -1; font-size: .88rem; }
+      .table-talks .place { order: 0; color: var(--muted); font-size: .88rem; }
+      .table-talks .place::before { content: "\00a0· "; }
+      .table-talks .detail { order: 1; flex-basis: 100%; margin-top: .15rem; }
     }
 
-    /* Very small phones (iPhone SE, older Android): below 380 px */
     @media (max-width: 379px) {
       :root { --gutter: .85rem; }
-      .hero h1 { font-size: 1.6rem; }
-      .quick-links a { font-size: .82rem; padding: .2rem .55rem; }
+      .hero h1 { font-size: 1.65rem; }
+      .quick-links a { font-size: .84rem; padding: .2rem .55rem; }
     }
 
-    /* Phones held sideways (short screens): keep the sticky menu thin */
     @media (max-height: 500px) and (orientation: landscape) {
       .hero { padding: 1rem 0 .8rem; }
-      .hero img { width: 90px; height: 90px; }
+      .hero img { width: 5.5rem; height: 5.5rem; }
       .site-nav ul { padding-top: .35rem; padding-bottom: .35rem; }
     }
 
-    /* Touch screens (phones, iPads): bigger tap targets, no sticky hover colours */
     @media (pointer: coarse) {
       .quick-links a { padding: .45rem .85rem; }
       .site-nav a { display: inline-block; padding: .25rem 0; }
       .link-list a, .pub-body summary { display: inline-block; padding: .2rem 0; }
     }
     @media (hover: none) {
-      .quick-links a:hover { background: #fff; color: var(--accent); }
-      .quick-links a.primary:hover { background: var(--accent); color: #fff; }
+      .quick-links a:hover { background: #fff; color: var(--green); }
+      .quick-links a.primary:hover { background: var(--green); color: #fff; }
     }
 
     @media print {
+      html { font-size: 11pt; }
       .site-nav, .skip-link, .quick-links, .pub-body details { display: none; }
       main section { break-inside: avoid; }
       .table-wrap { overflow: visible; }
@@ -297,23 +273,15 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- ============================================================
-       HEADER: PHOTO, NAME, POSITION, QUICK LINKS
-       ============================================================ -->
   <header class="site-header">
     <div class="container">
       <div class="hero">
-        <!-- EDIT: PROFILE PHOTO (see guide 4.13) -->
-        <img src="profile-photo.svg" alt="Portrait of Rajat Kumar" width="132" height="132">
+        <img src="profile-photo.svg" alt="Portrait of Rajat Kumar" width="144" height="144">
         <div>
-          <!-- EDIT: YOUR NAME -->
           <h1>Rajat Kumar</h1>
-          <!-- EDIT: YOUR POSITION (e.g. change to "Postdoctoral Researcher" after your defence) -->
           <p class="position">Ph.D. Researcher, Electrical and Computer Engineering</p>
-          <!-- EDIT: YOUR AFFILIATION -->
           <p class="affiliation">Communication and Computing Systems Laboratory (CCSL), CEMSE Division<br>
             King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia</p>
-          <!-- EDIT: QUICK LINKS (one <li> per link) -->
           <ul class="quick-links">
             <li><a class="primary" href="mailto:rajat.kumar@kaust.edu.sa">Email</a></li>
             <li id="cv-download"><a href="cv.pdf">CV (PDF)</a></li>
@@ -328,7 +296,6 @@
     </div>
   </header>
 
-  <!-- NAVIGATION MENU: the text after # must match a section's id="..." -->
   <nav class="site-nav" aria-label="Main">
     <ul>
       <li><a href="#about">About</a></li>
@@ -345,12 +312,8 @@
 
   <main id="main" class="container">
 
-    <!-- ============================================================
-         SECTION: ABOUT
-         ============================================================ -->
     <section id="about" aria-labelledby="about-heading">
       <h2 id="about-heading">About</h2>
-      <!-- EDIT: YOUR BIOGRAPHY -->
       <p class="lead">
         I am an electrical engineer working on low-power wearable and body-centric electronic systems for digital health.
         My work uses the human body itself as a communication and sensing medium, with the goal of making continuous
@@ -367,15 +330,11 @@
       </p>
     </section>
 
-    <!-- ============================================================
-         SECTION: NEWS (newest first; keep 5–8 items)
-         ============================================================ -->
     <section id="news" aria-labelledby="news-heading">
       <h2 id="news-heading">News</h2>
-      <!-- EDIT: NEWS ITEMS (one <li> per item, newest first) -->
       <ul class="timeline">
         <li><span class="when">Feb 2026</span>
-            <span class="what">Research on self-aware biosensors featured in <a href="https://discovery.kaust.edu.sa/en/article/26447/self-aware-biosensors-boost-digital-health-monitoring/"><em>KAUST Discovery</em></a>.</span></li>
+            <span class="what">Research on self-aware biosensors featured by KAUST: <a href="https://cemse.kaust.edu.sa/articles/2026/02/05/self-aware-biosensors-boost-digital-health-monitoring">“Self-aware biosensors boost digital health monitoring”</a>.</span></li>
         <li><span class="when">2026</span>
             <span class="what">Live demonstration of human body communication prototypes at KAUST Open Medical Day.</span></li>
         <li><span class="when">2025</span>
@@ -387,19 +346,13 @@
       </ul>
     </section>
 
-    <!-- ============================================================
-         SECTION: RESEARCH
-         ============================================================ -->
     <section id="research" aria-labelledby="research-heading">
       <h2 id="research-heading">Research</h2>
-      <!-- EDIT: RESEARCH OVERVIEW -->
       <p>
         Wearable health devices are limited by power, by the reliability of the radio link, and by whether their data can
         be trusted. My research addresses these limits at the circuit and system level, combining hardware design,
         sensing and lightweight learning.
       </p>
-
-      <!-- EDIT: RESEARCH THEMES (one <article class="card"> per theme) -->
       <div class="card-grid">
         <article class="card">
           <h3>Human Body Communication for Digital Health</h3>
@@ -418,8 +371,6 @@
           <p>Nanograting-enhanced flexible triboelectric nanogenerators for self-powered motion sensing and all-weather energy harvesting.</p>
         </article>
       </div>
-
-      <!-- EDIT: RESEARCH KEYWORDS (one <li> per keyword) -->
       <ul class="tag-list" aria-label="Research keywords">
         <li>Human body communication</li>
         <li>Internet of Bodies</li>
@@ -434,16 +385,8 @@
       </ul>
     </section>
 
-    <!-- ============================================================
-         SECTION: PUBLICATIONS
-         The list is NOT typed here. It is read from articles.bib,
-         inproceedings.bib and misc.bib by the script at the bottom
-         of this file. To change publications, upload new .bib files.
-         ============================================================ -->
     <section id="publications" aria-labelledby="publications-heading">
       <h2 id="publications-heading">Publications</h2>
-
-      <!-- EDIT: CITATION METRICS (update by hand from Google Scholar) -->
       <div class="metrics">
         <span>Citations: 200+</span>
         <span>h-index: 10</span>
@@ -451,27 +394,20 @@
         <span id="pub-summary" class="meta"></span>
         <span><a href="https://scholar.google.com/citations?user=5fVw1bMAAAAJ">Google Scholar</a></span>
       </div>
-
-      <!-- The script replaces the contents of this box with the publication list -->
       <div id="pub-container" aria-live="polite">
         <p>Loading publications…</p>
       </div>
-
       <noscript>
         <p class="notice">The publication list needs JavaScript. All publications are listed on
         <a href="https://scholar.google.com/citations?user=5fVw1bMAAAAJ">Google Scholar</a>.</p>
       </noscript>
     </section>
 
-    <!-- ============================================================
-         SECTION: BACKGROUND (positions + education)
-         ============================================================ -->
     <section id="background" aria-labelledby="background-heading">
       <h2 id="background-heading">Background</h2>
       <div class="two-col">
         <div>
           <h3>Research Positions</h3>
-          <!-- EDIT: POSITIONS (one <li> per position, newest first) -->
           <ul class="timeline">
             <li><span class="when">Present</span>
                 <span class="what"><strong>Ph.D. Researcher</strong>, CCSL, KAUST, Saudi Arabia
@@ -485,7 +421,6 @@
           </ul>
 
           <h3>Teaching</h3>
-          <!-- EDIT: TEACHING -->
           <ul class="timeline">
             <li><span class="when">2021–2022</span>
                 <span class="what"><strong>Teaching Assistant</strong>, IIT Bombay
@@ -497,7 +432,6 @@
         </div>
         <div>
           <h3>Education</h3>
-          <!-- EDIT: DEGREES (one <li> per degree, newest first) -->
           <ul class="timeline">
             <li><span class="when">In progress</span>
                 <span class="what"><strong>Ph.D., Electrical and Computer Engineering</strong>
@@ -513,12 +447,8 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         SECTION: TALKS, EXHIBITIONS AND OUTREACH
-         ============================================================ -->
     <section id="talks" aria-labelledby="talks-heading">
       <h2 id="talks-heading">Talks, Exhibitions &amp; Outreach</h2>
-      <!-- EDIT: EVENTS (one <tr> per event, newest first) -->
       <div class="table-wrap" tabindex="0" role="region" aria-label="Talks, exhibitions and outreach">
         <table class="cv-table table-talks">
           <thead>
@@ -531,79 +461,74 @@
           </thead>
           <tbody>
             <tr>
-              <td class="muted col-year-cell" data-label="Year">2026</td>
+              <td class="muted year">2026</td>
               <th scope="row">Open Medical Day</th>
-              <td>Live demonstration of human body communication prototypes and body-integrated sensing.</td>
-              <td class="nowrap col-place-cell" data-label="Location">KAUST</td>
+              <td class="detail">Live demonstration of human body communication prototypes and body-integrated sensing.</td>
+              <td class="nowrap place">KAUST</td>
             </tr>
             <tr>
-              <td class="muted col-year-cell" data-label="Year">2025</td>
+              <td class="muted year">2025</td>
               <th scope="row">Global Health Exhibition</th>
-              <td>Four-day exhibit of human body communication research at the Kingdom's largest health event.</td>
-              <td class="nowrap col-place-cell" data-label="Location">Riyadh</td>
+              <td class="detail">Four-day exhibit of human body communication research at the Kingdom's largest health event.</td>
+              <td class="nowrap place">Riyadh</td>
             </tr>
             <tr>
-              <td class="muted col-year-cell" data-label="Year">2025</td>
+              <td class="muted year">2025</td>
               <th scope="row">KCSH Conference: Shaping the Future of Smart Health</th>
-              <td>Poster, <em>“Sensor Integration via Human Body Communication for Smart Health Monitoring,”</em> and live prototype demonstration.</td>
-              <td class="nowrap col-place-cell" data-label="Location">KAUST</td>
+              <td class="detail">Poster, <em>“Sensor Integration via Human Body Communication for Smart Health Monitoring,”</em> and live prototype demonstration.</td>
+              <td class="nowrap place">KAUST</td>
             </tr>
             <tr>
-              <td class="muted col-year-cell" data-label="Year">2025</td>
+              <td class="muted year">2025</td>
               <th scope="row">Future of Semiconductor Forum</th>
-              <td>Poster, <em>“Silicon Meets Skin: Mixed-Signal Transceivers Powering the Internet of Bodies Revolution.”</em></td>
-              <td class="nowrap col-place-cell" data-label="Location">KAUST</td>
+              <td class="detail">Poster, <em>“Silicon Meets Skin: Mixed-Signal Transceivers Powering the Internet of Bodies Revolution.”</em></td>
+              <td class="nowrap place">KAUST</td>
             </tr>
             <tr>
-              <td class="muted col-year-cell" data-label="Year">2025</td>
+              <td class="muted year">2025</td>
               <th scope="row">Brain Awareness Week</th>
-              <td>Poster, <em>“SPARK: Social and Personal Adaptive Response Kit — Igniting Child Development with AI and Sensor Technology,”</em> with live demonstration.</td>
-              <td class="nowrap col-place-cell" data-label="Location">KAUST</td>
+              <td class="detail">Poster, <em>“SPARK: Social and Personal Adaptive Response Kit — Igniting Child Development with AI and Sensor Technology,”</em> with live demonstration.</td>
+              <td class="nowrap place">KAUST</td>
             </tr>
             <tr>
-              <td class="muted col-year-cell" data-label="Year">2024</td>
+              <td class="muted year">2024</td>
               <th scope="row">6G Summit</th>
-              <td>Attended technical sessions on next-generation wireless systems, with a focus on body-area and ubiquitous networks.</td>
-              <td class="nowrap col-place-cell" data-label="Location">KAUST</td>
+              <td class="detail">Attended technical sessions on next-generation wireless systems, with a focus on body-area and ubiquitous networks.</td>
+              <td class="nowrap place">KAUST</td>
             </tr>
             <tr>
-              <td class="muted col-year-cell" data-label="Year">2023</td>
+              <td class="muted year">2023</td>
               <th scope="row">IEEE 5NANO</th>
-              <td>Three presentations on spintronics-based circuit design and energy-efficient smart coating technologies.</td>
-              <td class="nowrap col-place-cell" data-label="Location">Kerala, India</td>
+              <td class="detail">Three presentations on spintronics-based circuit design and energy-efficient smart coating technologies.</td>
+              <td class="nowrap place">Kerala, India</td>
             </tr>
             <tr>
-              <td class="muted col-year-cell" data-label="Year">2023</td>
+              <td class="muted year">2023</td>
               <th scope="row">IEEE Smart Mobility</th>
-              <td>Co-managed an exhibition booth on AI- and radar-based smart mobility technologies.</td>
-              <td class="nowrap col-place-cell" data-label="Location">KAUST</td>
+              <td class="detail">Co-managed an exhibition booth on AI- and radar-based smart mobility technologies.</td>
+              <td class="nowrap place">KAUST</td>
             </tr>
             <tr>
-              <td class="muted col-year-cell" data-label="Year">2022</td>
+              <td class="muted year">2022</td>
               <th scope="row">IEEE APCCAS</th>
-              <td>Presentation on hardware Trojans using spin–orbit torque-assisted magnetic tunnel junctions for high-speed digital circuits.</td>
-              <td class="nowrap col-place-cell" data-label="Location">Shenzhen, China</td>
+              <td class="detail">Presentation on hardware Trojans using spin–orbit torque-assisted magnetic tunnel junctions for high-speed digital circuits.</td>
+              <td class="nowrap place">Shenzhen, China</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <h3>In the Media</h3>
-      <!-- EDIT: MEDIA ITEMS -->
       <ul>
-        <li><a href="https://discovery.kaust.edu.sa/en/article/26447/self-aware-biosensors-boost-digital-health-monitoring/">“Self-aware biosensors boost digital health monitoring”</a> — <em>KAUST Discovery</em>, Feb 2026</li>
-        <li><a href="https://www.youtube.com/watch?v=LXMD1U1E-R4">Smart medical patches for children with autism that monitor behaviour and movement using AI</a> — Al Arabiya News Channel</li>
-        <li><a href="https://discovery.kaust.edu.sa/en/article/20963/simulating-a-secure-future/">“Simulating a secure future”</a> — <em>KAUST Discovery</em>, Apr 2023</li>
-        <li><a href="https://discovery.kaust.edu.sa/en/article/6661/hard-to-crack-hardware/">“Hard to crack hardware”</a> — <em>KAUST Discovery</em>, Nov 2022</li>
+        <li><a href="https://cemse.kaust.edu.sa/articles/2026/02/05/self-aware-biosensors-boost-digital-health-monitoring">“Self-aware biosensors boost digital health monitoring”</a> — <em>KAUST Discovery</em>, Feb 2026</li>
+        <li><a href="https://www.youtube.com/watch?v=LXMD1U1E-R4">“KAUST develops smart medical patches for children with autism that monitor behavior and movement using artificial intelligence”</a> — Al Arabiya News Channel</li>
+        <li><a href="https://cemse.kaust.edu.sa/articles/2023/04/03/simulating-secure-future">“Simulating a secure future”</a> — <em>KAUST Discovery</em>, Apr 2023</li>
+        <li><a href="https://www.kaust.edu.sa/news/hard-to-crack-hardware0109-9002">“Hard to crack hardware”</a> — <em>KAUST Discovery</em>, Nov 2022</li>
       </ul>
     </section>
 
-    <!-- ============================================================
-         SECTION: HONORS AND AWARDS
-         ============================================================ -->
     <section id="honors" aria-labelledby="honors-heading">
       <h2 id="honors-heading">Honors &amp; Awards</h2>
-      <!-- EDIT: YOUR AWARDS (one <li> per award) -->
       <ul>
         <li><strong>Dean's List</strong>, KAUST, 2024–2025 academic year</li>
         <li><strong>KAUST Fellowship</strong> for doctoral studies</li>
@@ -613,21 +538,16 @@
       </ul>
     </section>
 
-    <!-- ============================================================
-         SECTION: PROFESSIONAL SERVICE (peer review + memberships)
-         ============================================================ -->
     <section id="service" aria-labelledby="service-heading">
       <h2 id="service-heading">Professional Service</h2>
       <div class="two-col">
         <div>
-          <!-- EDIT: PEER REVIEW -->
           <h3>Reviewer</h3>
           <p><strong>Journals:</strong> IEEE Access; IEEE Sensors Letters; Microelectronic Engineering; Results in Engineering;
              Cogent Engineering; Memories – Materials, Devices, Circuits and Systems; Discover Applied Sciences.</p>
           <p><strong>Conferences:</strong> IEEE ISCAS 2024; IEEE AICECS 2024; AICCoNS 2026.</p>
         </div>
         <div>
-          <!-- EDIT: MEMBERSHIPS -->
           <h3>Memberships</h3>
           <ul>
             <li><strong>IEEE</strong>, Graduate Student Member (since 2022) — Circuits and Systems Society (2022);
@@ -639,23 +559,13 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         SECTION: CONTACT
-         ============================================================ -->
     <section id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Contact</h2>
       <p>I am happy to hear about research collaborations, speaking invitations and questions about my work.</p>
-
-      <!-- EDIT: YOUR EMAIL — change it in BOTH places on the next line -->
       <p class="contact-row"><a class="button" href="mailto:rajat.kumar@kaust.edu.sa">Email me</a>
          <span>rajat.kumar@kaust.edu.sa</span></p>
-      <!-- EDIT: PERSONAL EMAIL (from the CV) -->
       <p class="meta">Personal email: <a href="mailto:in.kumarrajat@gmail.com">in.kumarrajat@gmail.com</a></p>
-
-      <!-- EDIT: LOCATION (city level only — never a home address) -->
       <p class="meta">CEMSE Division, King Abdullah University of Science and Technology (KAUST), Thuwal 23955, Saudi Arabia</p>
-
-      <!-- EDIT: PROFILE LINKS (one <li> per link) -->
       <ul class="link-list">
         <li><a href="https://scholar.google.com/citations?user=5fVw1bMAAAAJ">Google Scholar</a></li>
         <li><a href="https://orcid.org/0000-0002-8049-4092">ORCID 0000-0002-8049-4092</a></li>
@@ -669,72 +579,49 @@
 
   <footer class="site-footer">
     <div class="container">
-      <!-- EDIT: FOOTER TEXT -->
       <p>© 2026 Rajat Kumar · Last updated November 2026</p>
     </div>
   </footer>
 
-  <!-- ==============================================================
-       PUBLICATION LOADER
-       Reads the .bib files and builds the Publications section.
-       You normally only need to touch the SETTINGS block below.
-       ============================================================== -->
   <script>
   (function () {
     'use strict';
 
-    /* ===== EDIT: PUBLICATION SETTINGS ===================================== */
-
-    // The .bib files to read, in order. They must sit next to index.html
-    // and the names must match exactly (lowercase, including ".bib").
     var BIB_FILES = ['articles.bib', 'inproceedings.bib', 'misc.bib'];
-
-    // How entries are grouped. Each group collects one BibTeX entry type
-    // (@article, @inproceedings, @misc), like \printbibliography[type=...]
-    // in your CV. Numbers count down (J13, J12, …) in file order, as in the CV.
     var GROUPS = [
-      { type: 'article',       title: 'Journal Articles',          prefix: 'J', countLabel: 'journal' },
-      { type: 'inproceedings', title: 'Conference Proceedings',    prefix: 'C', countLabel: 'conference' },
-      { type: 'misc',          title: 'Accepted and Under Review', prefix: 'M', countLabel: 'accepted / under review' }
+      { type: 'article',       title: 'Journal Articles',                          prefix: 'J', countLabel: 'journal' },
+      { type: 'inproceedings', title: 'Conference/Workshop/Symposium Proceedings', prefix: 'C', countLabel: 'conference' },
+      { type: 'misc',          title: 'Submitted and Accepted',                    prefix: 'M', countLabel: 'submitted / accepted' }
     ];
-    // Entries of any other type (e.g. @book, @incollection) go here.
     var OTHER_GROUP = { title: 'Other Publications', prefix: 'O', countLabel: 'other' };
-
-    // Your name is highlighted in author lists when the family name matches
-    // and the first given name starts with this letter.
     var MY_FAMILY_NAME = 'Kumar';
     var MY_FIRST_INITIAL = 'R';
-
-    /* ===== END OF SETTINGS ================================================= */
 
     var container = document.getElementById('pub-container');
     var summary = document.getElementById('pub-summary');
 
-    // ---------- Small helpers ----------
     function escapeHtml(s) {
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
                       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    // Values such as "X", "XX" or "xxx--xxx" are placeholders and are hidden.
     function isPlaceholder(v) {
       return !v || /^\s*x+\s*(-+\s*x+)?\s*$/i.test(v);
     }
 
-    // Turn LaTeX text into plain text: accents, escaped symbols, dashes, braces.
     var ACCENT_MARKS = { "'": '́', '`': '̀', '^': '̂', '"': '̈', '~': '̃',
                          '=': '̄', '.': '̇', 'u': '̆', 'v': '̌', 'H': '̋',
                          'c': '̧', 'k': '̨' };
     var SPECIAL = { ss: 'ß', o: 'ø', O: 'Ø', ae: 'æ', AE: 'Æ', aa: 'å', AA: 'Å', l: 'ł', L: 'Ł', i: 'ı', j: 'ȷ',
                     oe: 'œ', OE: 'Œ', textendash: '–', textemdash: '—', LaTeX: 'LaTeX', TeX: 'TeX' };
+
     function cleanLatex(s) {
       if (!s) return '';
       s = s.replace(/\{\\([a-zA-Z]+)\}/g, function (m, c) { return SPECIAL[c] !== undefined ? SPECIAL[c] : m; });
       s = s.replace(/\\(['`^"~=.])\s*\{?\s*\\?([a-zA-Z])\s*\}?/g, function (m, a, ch) { return ch + ACCENT_MARKS[a]; });
       s = s.replace(/\\([uvHck])\s*\{\s*\\?([a-zA-Z])\s*\}/g, function (m, a, ch) { return ch + ACCENT_MARKS[a]; });
       s = s.replace(/\\([a-zA-Z]+)(?![a-zA-Z])\s*/g, function (m, c) {
-        if (SPECIAL[c] !== undefined) return SPECIAL[c];
-        return '';                        // drop formatting commands such as \textit, keep their text
+        return SPECIAL[c] !== undefined ? SPECIAL[c] : '';
       });
       s = s.replace(/\\([&%$#_{}])/g, '$1');
       s = s.replace(/---/g, '—').replace(/--/g, '–').replace(/~/g, ' ');
@@ -743,8 +630,6 @@
       return s.normalize ? s.normalize('NFC') : s;
     }
 
-    // ---------- BibTeX parser ----------
-    // Returns a list of { type, key, fields, raw } in file order.
     function parseBib(text) {
       var entries = [], strings = {}, i = 0, n = text.length;
       while (i < n) {
@@ -823,7 +708,6 @@
       return f;
     }
 
-    // ---------- Authors ----------
     function splitAuthors(s) {
       var out = [], depth = 0, cur = '', i = 0;
       while (i < s.length) {
@@ -874,7 +758,6 @@
       return names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1];
     }
 
-    // ---------- One entry → HTML ----------
     function entryHtml(e, label) {
       var f = e.fields, bits = [];
       function val(name) { return isPlaceholder(f[name]) ? '' : cleanLatex(f[name]); }
@@ -914,13 +797,12 @@
              '<div class="pub-body">' + html + '</div></li>';
     }
 
-    // ---------- Build the whole section ----------
     function render(entries, failed) {
       var buckets = GROUPS.map(function (g) { return { g: g, items: [] }; });
       var other = { g: OTHER_GROUP, items: [] };
       var seen = {};
       entries.forEach(function (e) {
-        if (seen[e.key]) return;          // the same key in two files is shown once
+        if (seen[e.key]) return;
         seen[e.key] = true;
         var b = buckets.filter(function (x) { return x.g.type === e.type; })[0] || other;
         b.items.push(e);
@@ -932,7 +814,8 @@
         if (!b.items.length) return;
         var total = b.items.length;
         counts.push(total + ' ' + b.g.countLabel);
-        html += '<div class="pub-group"><h3>' + escapeHtml(b.g.title) + '</h3><ol class="pub-list">';
+        html += '<div class="pub-group"><h3>' + escapeHtml(b.g.title) +
+                ' <span class="count">(' + total + ')</span></h3><ol class="pub-list">';
         b.items.forEach(function (e, idx) {
           var num = total - idx;
           html += entryHtml(e, b.g.prefix + (num < 10 ? '0' : '') + num);
@@ -956,7 +839,6 @@
           ' are uploaded next to index.html with exactly these names.') + '</p>';
     }
 
-    // ---------- Load the files ----------
     if (!window.fetch) { showLoadError(); return; }
     Promise.all(BIB_FILES.map(function (file) {
       return fetch(file, { cache: 'no-cache' })
@@ -970,12 +852,11 @@
       render(entries, failed);
     });
 
-    // ---------- Hide the CV link until cv.pdf has been uploaded ----------
     var cvBox = document.getElementById('cv-download');
     if (cvBox && location.protocol !== 'file:') {
       fetch('cv.pdf', { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
         if (!r.ok) cvBox.style.display = 'none';
-      }, function () { /* network problem: leave the link as it is */ });
+      }, function () {});
     }
   })();
   </script>
