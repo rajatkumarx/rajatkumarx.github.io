@@ -47,6 +47,7 @@
       --background:    #ffffff;  /* page background                                         */
       --panel:         #f3f6f6;  /* background of header and cards                          */
       --border:        #d9e1e3;  /* thin lines around cards                                 */
+      --dash:          #b9c4c7;  /* dashed lines between table rows (like the CV)           */
 
       --font-body:     system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-headings: Georgia, "Times New Roman", serif;
@@ -65,11 +66,12 @@
     h1, h2, h3 { font-family: var(--font-headings); line-height: 1.25; }
     a { color: var(--accent); }
     a:hover { color: var(--accent-dark); }
-    a:focus-visible, .button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    a:focus-visible, .button:focus-visible, summary:focus-visible, .table-wrap:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
     .skip-link { position: absolute; left: -9999px; top: 0; background: var(--accent); color: #fff; padding: .6rem 1rem; z-index: 100; }
     .skip-link:focus { left: 1rem; top: 1rem; }
     .container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.25rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
     /* ---------- Header ---------- */
     .site-header { background: var(--panel); border-bottom: 1px solid var(--border); }
@@ -106,6 +108,43 @@
     .tag-list { list-style: none; padding: 0; margin: .3rem 0 .9rem; display: flex; flex-wrap: wrap; gap: .45rem; }
     .tag-list li { background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: .15rem .75rem; font-size: .92rem; }
 
+    /* ---------- Dated lists (date pushed to the right, like \hfill in the CV) ---------- */
+    .cv-list { padding-left: 1.2rem; margin: .4rem 0 .8rem; }
+    .cv-list > li { margin: .45rem 0; }
+    .cv-list ul { padding-left: 1.2rem; margin: .25rem 0; list-style: "– "; }
+    .cv-list ul li { margin: .2rem 0; }
+    .dated { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+    .date { color: var(--muted); font-style: italic; font-size: .94rem; white-space: nowrap; margin-left: auto; }
+
+    /* ---------- Tables (same tables as in the CV) ---------- */
+    .table-wrap { overflow-x: auto; margin: .75rem 0 .5rem; -webkit-overflow-scrolling: touch; }
+    .cv-table { width: 100%; border-collapse: collapse; font-size: .97rem; line-height: 1.5; }
+    .cv-table th, .cv-table td { padding: .5rem .65rem; text-align: left; vertical-align: top; }
+    .cv-table thead th { background: var(--panel); border-bottom: 2px solid var(--border); font-weight: 700; white-space: nowrap; }
+    .cv-table tbody td, .cv-table tbody th { border-bottom: 1px dashed var(--dash); }
+    .cv-table tbody tr:last-child td, .cv-table tbody tr:last-child th { border-bottom: none; }
+    .cv-table .center { text-align: center; }
+    .cv-table .right { text-align: right; }
+    .cv-table .nowrap { white-space: nowrap; }
+    .cv-table .small-italic { font-style: italic; font-size: .92rem; color: var(--muted); white-space: nowrap; }
+    .cv-table .middle { vertical-align: middle; }
+    .cv-table.plain tbody td, .cv-table.plain tbody th { border-bottom: none; padding-top: .3rem; padding-bottom: .3rem; }
+    .cv-table tbody th { font-weight: 700; }
+    .cv-table .colon { width: 1.2rem; padding-left: 0; padding-right: 0; text-align: center; }
+
+    .table-education { min-width: 640px; }
+    .table-skills th { width: 15rem; white-space: nowrap; }
+    .table-events { min-width: 680px; }
+    .table-events .col-name { width: 22%; }
+    .table-events .col-place { width: 13%; }
+    .table-events .col-year { width: 7%; }
+    .table-review { min-width: 560px; }
+    .table-review .col-type { width: 7.5rem; }
+    .table-review .col-pub { width: 7rem; }
+    .table-learning { min-width: 640px; }
+    .table-learning .col-org { width: 24%; }
+    .table-learning .col-year { width: 9%; }
+
     .button {
       display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
       padding: .65rem 1.25rem; border-radius: 8px; margin: .25rem .5rem .25rem 0;
@@ -140,10 +179,15 @@
       .hero h1 { font-size: 1.9rem; }
       .site-nav ul { justify-content: center; }
       .pub-list li { grid-template-columns: 1fr; gap: 0; }
+      .table-skills th { width: auto; white-space: normal; }
+      .cv-table { font-size: .93rem; }
     }
     @media print {
       .site-nav, .skip-link, .pub-body details { display: none; }
       main section { break-inside: avoid; }
+      .table-wrap { overflow: visible; }
+      .cv-table { min-width: 0; }
+      .cv-table tr { break-inside: avoid; }
     }
   </style>
 </head>
@@ -201,18 +245,18 @@
       <p>
         I am a Ph.D. student in Electrical and Computer Engineering with the Communication and Computing Systems
         Laboratory (CCSL) at King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia.
-        My research focuses on low-power wearable and body-centric electronic systems for digital health.
+        My research focuses on low-power wearable and body-centric electronic systems for digital health applications.
       </p>
       <p>
-        My current work centres on human body communication for Internet of Bodies platforms, spanning body area
+        My current work centres on human body communication for Internet of Bodies platforms, encompassing body area
         networks, mixed-signal and system-level design, sensing interfaces, data integrity in wearable devices, and
-        energy-efficient hardware for continuous health monitoring. My broader background includes hardware security,
-        spin-based circuits, and emerging technologies for sustainable and autonomous electronic systems.
+        energy-efficient hardware for continuous health monitoring. My broader technical background includes hardware
+        security, spin-based circuits, and emerging technologies for sustainable and autonomous electronic systems.
       </p>
       <p>
         I received the B.Tech. degree in Electronics and Communication Engineering from the National Institute of
-        Technology (NIT) Hamirpur, India, in 2019, and the M.Tech. degree in Electrical Engineering (VLSI) from the
-        Indian Institute of Technology (IIT) Mandi, India, in 2021.
+        Technology (NIT) Hamirpur, Himachal Pradesh, India, in 2019, and the M.Tech. degree in Electrical Engineering
+        with a specialization in VLSI from the Indian Institute of Technology (IIT) Mandi, Himachal Pradesh, India, in 2021.
       </p>
     </section>
 
@@ -263,23 +307,36 @@
     <section id="education" aria-labelledby="education-heading">
       <h2 id="education-heading">Education</h2>
 
-      <!-- EDIT: DEGREE 1 -->
-      <div class="entry">
-        <h3>Ph.D. in Electrical and Computer Engineering</h3>
-        <p class="meta">King Abdullah University of Science and Technology (KAUST), Saudi Arabia · Ongoing · GPA 4.00/4.00</p>
-        <p>Communication and Computing Systems Laboratory (CCSL).</p>
-      </div>
-
-      <!-- EDIT: DEGREE 2 -->
-      <div class="entry">
-        <h3>M.Tech. in Electrical Engineering — VLSI Design</h3>
-        <p class="meta">Indian Institute of Technology (IIT) Mandi, India · 2021 · GPA 8.68/10.00</p>
-      </div>
-
-      <!-- EDIT: DEGREE 3 -->
-      <div class="entry">
-        <h3>B.Tech. in Electronics and Communication Engineering</h3>
-        <p class="meta">National Institute of Technology (NIT) Hamirpur, India · 2019 · GPA 8.73/10.00</p>
+      <!-- EDIT: DEGREES (one <tr> per degree) -->
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Education">
+        <table class="cv-table plain table-education">
+          <thead class="visually-hidden">
+            <tr><th scope="col">Degree</th><th scope="col">Discipline</th><th scope="col">Institution</th><th scope="col">GPA</th><th scope="col">Year</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Ph.D.</th>
+              <td>Electrical and Computer Engineering</td>
+              <td>KAUST, Saudi Arabia</td>
+              <td class="small-italic">GPA: 4.00/4.00</td>
+              <td class="small-italic right">ongoing</td>
+            </tr>
+            <tr>
+              <th scope="row">M.Tech.</th>
+              <td>Electrical Engineering – <em>VLSI Design</em></td>
+              <td>IIT Mandi, India</td>
+              <td class="small-italic">GPA: 8.68/10.00</td>
+              <td class="small-italic right">2021</td>
+            </tr>
+            <tr>
+              <th scope="row">B.Tech.</th>
+              <td>Electronics and Communication Engineering</td>
+              <td>NIT Hamirpur, India</td>
+              <td class="small-italic">GPA: 8.73/10.00</td>
+              <td class="small-italic right">2019</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -289,39 +346,26 @@
     <section id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
 
-      <h3>Research</h3>
-      <!-- EDIT: JOB 1 -->
-      <div class="entry">
-        <h3>Ph.D. Researcher</h3>
-        <p class="meta">Communication and Computing Systems Laboratory (CCSL), KAUST · Present</p>
-        <p>Human body communication and wearable systems for continuous health monitoring.</p>
-      </div>
-
-      <h3>Internships</h3>
-      <!-- EDIT: JOB 2 -->
-      <div class="entry">
-        <h3>Research Intern — Spintronics and Hardware Security</h3>
-        <p class="meta">KAUST, Saudi Arabia · 03/2022 – 08/2022</p>
-      </div>
-      <!-- EDIT: JOB 3 -->
-      <div class="entry">
-        <h3>Intern — VLSI Design and Telecommunication</h3>
-        <p class="meta">ALT Center, Uttar Pradesh, India · 06/2018 – 07/2018</p>
-      </div>
-
-      <h3>Teaching Assistantships</h3>
-      <!-- EDIT: JOB 4 -->
-      <div class="entry">
-        <h3>Teaching Assistant — IIT Bombay</h3>
-        <p class="meta">07/2021 – 02/2022</p>
-        <p>Microprocessor Lab; Analog Circuits Lab.</p>
-      </div>
-      <!-- EDIT: JOB 5 -->
-      <div class="entry">
-        <h3>Teaching Assistant — IIT Mandi</h3>
-        <p class="meta">08/2019 – 06/2021</p>
-        <p>Network Theory; Applied Electronics; Data Science-I; Applied Electronics Lab.</p>
-      </div>
+      <!-- EDIT: EXPERIENCE (one <li> per position) -->
+      <ul class="cv-list">
+        <li><strong>Research</strong>
+          <ul>
+            <li class="dated"><span>CCSL, KAUST, Saudi Arabia: Ph.D. research on human body communication and wearable systems for continuous health monitoring</span> <span class="date">Present</span></li>
+          </ul>
+        </li>
+        <li><strong>Internships</strong>
+          <ul>
+            <li class="dated"><span>KAUST, Saudi Arabia: Spintronics and hardware security</span> <span class="date">03/2022–08/2022</span></li>
+            <li class="dated"><span>ALT Center, U.P., India: VLSI design and telecommunication</span> <span class="date">06/2018–07/2018</span></li>
+          </ul>
+        </li>
+        <li><strong>Teaching Assistantship</strong>
+          <ul>
+            <li class="dated"><span>IIT Bombay: Microprocessor Lab, Analog Circuits Lab</span> <span class="date">07/2021–02/2022</span></li>
+            <li class="dated"><span>IIT Mandi: Network Theory, Applied Electronics, Data Science-I, Applied Electronics Lab</span> <span class="date">08/2019–06/2021</span></li>
+          </ul>
+        </li>
+      </ul>
     </section>
 
     <!-- ============================================================
@@ -331,7 +375,7 @@
          of this file. To change publications, upload new .bib files.
          ============================================================ -->
     <section id="publications" aria-labelledby="publications-heading">
-      <h2 id="publications-heading">Publications</h2>
+      <h2 id="publications-heading">Scientific Publications</h2>
 
       <!-- EDIT: CITATION METRICS (update by hand from Google Scholar) -->
       <div class="metrics">
@@ -368,33 +412,23 @@
     <section id="skills" aria-labelledby="skills-heading">
       <h2 id="skills-heading">Skills and Tools</h2>
 
-      <!-- EDIT: SKILL GROUP 1 -->
-      <h3>Hardware Description</h3>
-      <ul class="tag-list"><li>Verilog HDL</li><li>Verilog-A</li><li>VHDL</li></ul>
-
-      <!-- EDIT: SKILL GROUP 2 -->
-      <h3>Custom IC Design Tools</h3>
-      <ul class="tag-list"><li>Virtuoso</li><li>Spectre</li><li>Calibre (DRC, LVS, xRC)</li><li>Tanner</li></ul>
-
-      <!-- EDIT: SKILL GROUP 3 -->
-      <h3>FPGA &amp; HDL Simulation</h3>
-      <ul class="tag-list"><li>Xilinx Vivado &amp; ISE</li><li>ModelSim</li></ul>
-
-      <!-- EDIT: SKILL GROUP 4 -->
-      <h3>SPICE Circuit Simulators</h3>
-      <ul class="tag-list"><li>HSPICE</li><li>LTspice</li><li>Ngspice</li><li>OrCAD PSpice</li></ul>
-
-      <!-- EDIT: SKILL GROUP 5 -->
-      <h3>Embedded &amp; PCB Design</h3>
-      <ul class="tag-list"><li>Arduino IDE</li><li>Arm Keil</li><li>EasyEDA</li></ul>
-
-      <!-- EDIT: SKILL GROUP 6 -->
-      <h3>Physics &amp; Device Simulators</h3>
-      <ul class="tag-list"><li>COMSOL Multiphysics</li><li>Silvaco Victory Device</li><li>Visual TCAD</li></ul>
-
-      <!-- EDIT: SKILL GROUP 7 -->
-      <h3>Documentation &amp; Analysis</h3>
-      <ul class="tag-list"><li>MATLAB</li><li>Origin</li><li>LaTeX</li><li>Microsoft Office</li></ul>
+      <!-- EDIT: SKILL GROUPS (one <tr> per group) -->
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Skills and tools">
+        <table class="cv-table plain table-skills">
+          <thead class="visually-hidden">
+            <tr><th scope="col">Area</th><td></td><th scope="col">Tools</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Hardware Description</th><td class="colon" aria-hidden="true">:</td><td>Verilog HDL, Verilog-A, VHDL</td></tr>
+            <tr><th scope="row">Custom IC Design Tools</th><td class="colon" aria-hidden="true">:</td><td>Virtuoso, Spectre, Calibre (DRC, LVS, xRC), Tanner</td></tr>
+            <tr><th scope="row">FPGA &amp; HDL Simulation</th><td class="colon" aria-hidden="true">:</td><td>Xilinx Vivado &amp; ISE, ModelSim</td></tr>
+            <tr><th scope="row">SPICE Circuit Simulators</th><td class="colon" aria-hidden="true">:</td><td>HSPICE, LTspice, Ngspice, OrCAD PSpice</td></tr>
+            <tr><th scope="row">Embedded &amp; PCB Design</th><td class="colon" aria-hidden="true">:</td><td>Arduino IDE, Arm Keil, EasyEDA</td></tr>
+            <tr><th scope="row">Physics &amp; Device Simulators</th><td class="colon" aria-hidden="true">:</td><td>COMSOL Multiphysics, Silvaco Victory Device, Visual TCAD</td></tr>
+            <tr><th scope="row">Documentation &amp; Analysis</th><td class="colon" aria-hidden="true">:</td><td>Microsoft Office, Origin, LaTeX, MATLAB</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- ============================================================
@@ -404,11 +438,11 @@
       <h2 id="awards-heading">Awards, Fellowships and Scholarships</h2>
       <!-- EDIT: YOUR AWARDS (one <li> per award) -->
       <ul>
-        <li>Dean's List for academic excellence, KAUST, 2024–2025 academic year, with a $2.5k incentive.</li>
-        <li>KAUST Fellowship supporting doctoral studies, with $75k annual funding.</li>
-        <li>PG Scholarship of ₹12k/month, All India Council for Technical Education (AICTE).</li>
-        <li>₹75k incentive under the Mukhyamantri Protsahan Yojana, Government of Himachal Pradesh, India.</li>
-        <li>Top Class Scholarship of approximately ₹100k/year, Ministry of Social Justice &amp; Empowerment, India.</li>
+        <li>Recognized on the Dean's List for academic excellence during the 2024–2025 academic year; awarded a $2.5k incentive.</li>
+        <li>Awarded prestigious KAUST fellowship supporting doctoral studies with $75k annual funding.</li>
+        <li>Received PG scholarship of ₹12k/month from the All India Council for Technical Education.</li>
+        <li>Recognized with ₹75k incentive under Mukhyamantri Protsahan Yojana of Himachal Pradesh, India.</li>
+        <li>Awarded Top Class Scholarship of approximately ₹100k/year from the Ministry of Social Justice &amp; Empowerment for graduate studies.</li>
       </ul>
     </section>
 
@@ -419,10 +453,10 @@
       <h2 id="media-heading">Media Coverage</h2>
       <!-- EDIT: MEDIA ITEMS -->
       <ul>
-        <li><a href="https://discovery.kaust.edu.sa/en/article/26447/self-aware-biosensors-boost-digital-health-monitoring/">“Self-aware biosensors boost digital health monitoring”</a> — <em>KAUST Discovery</em>, February 2026.</li>
-        <li><a href="https://www.youtube.com/watch?v=LXMD1U1E-R4">“KAUST develops smart medical patches for children with autism that monitor behavior and movement using artificial intelligence”</a> — Al Arabiya News Channel.</li>
-        <li><a href="https://discovery.kaust.edu.sa/en/article/20963/simulating-a-secure-future/">“Simulating a secure future”</a> — <em>KAUST Discovery</em>, April 2023.</li>
-        <li><a href="https://discovery.kaust.edu.sa/en/article/6661/hard-to-crack-hardware/">“Hard to crack hardware”</a> — <em>KAUST Discovery</em>, November 2022.</li>
+        <li><a href="https://discovery.kaust.edu.sa/en/article/26447/self-aware-biosensors-boost-digital-health-monitoring/">“Self-aware biosensors boost digital health monitoring”</a> featured in <em>KAUST Discovery</em> magazine, February 2026.</li>
+        <li><a href="https://www.youtube.com/watch?v=LXMD1U1E-R4">“KAUST develops smart medical patches for children with autism that monitor behavior and movement using artificial intelligence”</a> featured on Al Arabiya News Channel.</li>
+        <li><a href="https://discovery.kaust.edu.sa/en/article/20963/simulating-a-secure-future/">“Simulating a secure future”</a> featured in <em>KAUST Discovery</em> magazine, April 2023.</li>
+        <li><a href="https://discovery.kaust.edu.sa/en/article/6661/hard-to-crack-hardware/">“Hard to crack hardware”</a> featured in <em>KAUST Discovery</em> magazine, November 2022.</li>
       </ul>
     </section>
 
@@ -432,54 +466,92 @@
     <section id="events" aria-labelledby="events-heading">
       <h2 id="events-heading">Events and Outreach</h2>
 
-      <h3>National &amp; International</h3>
-      <!-- EDIT: EVENT ENTRIES (one <div class="entry"> per event) -->
-      <div class="entry">
-        <h3>Global Health Exhibition</h3>
-        <p class="meta">Riyadh, Saudi Arabia · 2025</p>
-        <p>Exhibited research on human body communication over four days at the Kingdom's largest health event.</p>
-      </div>
-      <div class="entry">
-        <h3>IEEE Smart Mobility</h3>
-        <p class="meta">Thuwal, Saudi Arabia · 2023</p>
-        <p>Attended technical sessions and co-managed an exhibition booth demonstrating AI- and radar-based smart mobility technologies.</p>
-      </div>
-      <div class="entry">
-        <h3>IEEE NANO</h3>
-        <p class="meta">Kerala, India · 2023</p>
-        <p>Delivered three presentations on spintronics-based circuit design and energy-efficient smart coating technologies.</p>
-      </div>
-      <div class="entry">
-        <h3>IEEE APCCAS</h3>
-        <p class="meta">Shenzhen, China · 2022</p>
-        <p>Presented work on hardware Trojans using spin–orbit torque-assisted magnetic tunnel junctions for high-speed digital circuits.</p>
+      <h3>National &amp; International Events</h3>
+      <!-- EDIT: NATIONAL & INTERNATIONAL EVENTS (one <tr> per event) -->
+      <div class="table-wrap" tabindex="0" role="region" aria-label="National and international events">
+        <table class="cv-table table-events">
+          <thead>
+            <tr>
+              <th scope="col" class="col-name">Event Name</th>
+              <th scope="col">Brief Description</th>
+              <th scope="col" class="col-place center">Held At</th>
+              <th scope="col" class="col-year center">Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="middle">Global Health Exhibition</th>
+              <td>Represented research on Human Body Communication as an exhibitor over four days at the Kingdom's largest health event, engaging professionals and stakeholders from across the healthcare industry.</td>
+              <td class="center middle">Riyadh, S.&nbsp;Arabia</td>
+              <td class="center middle">2025</td>
+            </tr>
+            <tr>
+              <th scope="row" class="middle">IEEE Smart Mobility</th>
+              <td>Attended technical conference sessions and co-managed an exhibition booth demonstrating <em>AI- and radar-based smart mobility technologies</em> alongside a lab member.</td>
+              <td class="center middle">Thuwal, S.&nbsp;Arabia</td>
+              <td class="center middle">2023</td>
+            </tr>
+            <tr>
+              <th scope="row" class="middle">IEEE 5NANO</th>
+              <td>Delivered three research presentations on <em>spintronics-based circuit design</em> and <em>energy-efficient smart coating technologies</em>, contributing to discussions on nanoscale device innovation.</td>
+              <td class="center middle">Kerala, India</td>
+              <td class="center middle">2023</td>
+            </tr>
+            <tr>
+              <th scope="row" class="middle">IEEE APCCAS</th>
+              <td>Delivered a research presentation on <em>hardware Trojans leveraging spin–orbit torque-assisted magnetic tunnel junctions for high-speed digital circuit applications</em>.</td>
+              <td class="center middle">Shenzhen, China</td>
+              <td class="center middle">2022</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <h3>Institutional (KAUST)</h3>
-      <div class="entry">
-        <h3>Open Medical Day</h3>
-        <p class="meta">KAUST · 2026</p>
-        <p>Ran a live demonstration booth presenting human body communication prototypes.</p>
-      </div>
-      <div class="entry">
-        <h3>KCSH Conference: Shaping the Future of Smart Health</h3>
-        <p class="meta">KAUST · 2025</p>
-        <p>Presented the poster <em>“Sensor Integration via Human Body Communication for Smart Health Monitoring”</em> and managed a live demonstration booth, engaging attendees including His Royal Highness Prince Sultan bin Salman bin Abdulaziz Al Saud.</p>
-      </div>
-      <div class="entry">
-        <h3>Future of Semiconductor Forum</h3>
-        <p class="meta">KAUST · 2025</p>
-        <p>Presented the poster <em>“Silicon Meets Skin: Mixed-Signal Transceivers Powering the Internet of Bodies Revolution.”</em></p>
-      </div>
-      <div class="entry">
-        <h3>Brain Awareness Week</h3>
-        <p class="meta">KAUST · 2025</p>
-        <p>Presented the poster <em>“SPARK: Social and Personal Adaptive Response Kit — Igniting Child Development with AI and Sensor Technology”</em> with a live prototype demonstration.</p>
-      </div>
-      <div class="entry">
-        <h3>6G Summit</h3>
-        <p class="meta">KAUST · 2024</p>
-        <p>Attended technical sessions on next-generation wireless systems relevant to body-area and ubiquitous networks.</p>
+      <h3>Institutional Events</h3>
+      <!-- EDIT: INSTITUTIONAL EVENTS (one <tr> per event) -->
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Institutional events">
+        <table class="cv-table table-events">
+          <thead>
+            <tr>
+              <th scope="col" class="col-name">Event Name</th>
+              <th scope="col">Brief Description</th>
+              <th scope="col" class="col-place center">Institution</th>
+              <th scope="col" class="col-year center">Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="middle">Open Medical Day</th>
+              <td>Operated a live demonstration booth presenting Human Body Communication prototypes to event attendees, illustrating practical applications of body-integrated sensing systems.</td>
+              <td class="center middle">KAUST, S.&nbsp;Arabia</td>
+              <td class="center middle">2026</td>
+            </tr>
+            <tr>
+              <th scope="row" class="middle">KCSH Conference: Shaping the Future of Smart Health</th>
+              <td>Presented the poster <em>“Sensor Integration via Human Body Communication for Smart Health Monitoring”</em> and managed a demonstration booth for live Human Body Communication prototypes, engaging attendees including His Royal Highness Prince Sultan bin Salman bin Abdulaziz Al&nbsp;Saud.</td>
+              <td class="center middle">KAUST, S.&nbsp;Arabia</td>
+              <td class="center middle">2025</td>
+            </tr>
+            <tr>
+              <th scope="row" class="middle">Future of Semiconductor Forum</th>
+              <td>Presented the poster <em>“Silicon Meets Skin: Mixed-Signal Transceivers Powering the Internet of Bodies Revolution,”</em> highlighting novel advancements in body-integrated communication systems and mixed-signal transceiver design.</td>
+              <td class="center middle">KAUST, S.&nbsp;Arabia</td>
+              <td class="center middle">2025</td>
+            </tr>
+            <tr>
+              <th scope="row" class="middle">Brain Awareness Week</th>
+              <td>Presented the poster <em>“SPARK: Social and Personal Adaptive Response Kit — Igniting Child Development with AI and Sensor Technology”</em> and showcased live Human Body Communication prototypes through an interactive demonstration booth.</td>
+              <td class="center middle">KAUST, S.&nbsp;Arabia</td>
+              <td class="center middle">2025</td>
+            </tr>
+            <tr>
+              <th scope="row" class="middle">6G Summit</th>
+              <td>Attended technical sessions exploring emerging trends and future paradigms in next-generation wireless communication systems, with a focus on innovations relevant to body-area and ubiquitous networks.</td>
+              <td class="center middle">KAUST, S.&nbsp;Arabia</td>
+              <td class="center middle">2024</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -489,25 +561,65 @@
     <section id="service" aria-labelledby="service-heading">
       <h2 id="service-heading">Professional Service</h2>
 
-      <!-- EDIT: PEER REVIEW -->
-      <h3>Peer review — journals</h3>
-      <ul>
-        <li><strong>IEEE:</strong> IEEE Access; IEEE Sensors Letters</li>
-        <li><strong>Elsevier:</strong> Microelectronic Engineering; Results in Engineering; Cogent Engineering; Memories – Materials, Devices, Circuits and Systems</li>
-        <li><strong>Springer:</strong> Discover Applied Sciences</li>
-      </ul>
-      <h3>Peer review — conferences</h3>
-      <ul>
-        <li>IEEE International Symposium on Circuits and Systems (ISCAS), 2024</li>
-        <li>IEEE International Conference on Artificial Intelligence, Computational Electronics, and Communication Systems (AICECS), 2024</li>
-        <li>Artificial Intelligence, Computation, Communication and Network Security (AICCoNS), Taylor &amp; Francis, 2026</li>
-      </ul>
+      <h3>Peer Review Activity</h3>
+      <!-- EDIT: PEER REVIEW (rowspan = number of rows the cell covers) -->
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Peer review activity">
+        <table class="cv-table table-review">
+          <thead>
+            <tr>
+              <th scope="col" class="col-type">Type</th>
+              <th scope="col" class="col-pub">Publisher</th>
+              <th scope="col">Journal/Conference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="rowgroup" rowspan="7" class="middle">Journal</th>
+              <td rowspan="2" class="middle">IEEE</td>
+              <td>IEEE Access</td>
+            </tr>
+            <tr><td>IEEE Sensors Letters</td></tr>
+            <tr>
+              <td rowspan="4" class="middle">Elsevier</td>
+              <td>Microelectronic Engineering</td>
+            </tr>
+            <tr><td>Results in Engineering</td></tr>
+            <tr><td>Cogent Engineering</td></tr>
+            <tr><td>Memories – Materials, Devices, Circuits and Systems</td></tr>
+            <tr>
+              <td class="middle">Springer</td>
+              <td>Discover Applied Sciences</td>
+            </tr>
+            <tr>
+              <th scope="rowgroup" rowspan="3" class="middle">Conference</th>
+              <td rowspan="2" class="middle">IEEE</td>
+              <td>IEEE International Symposium on Circuits and Systems (ISCAS) – 2024</td>
+            </tr>
+            <tr><td>IEEE International Conference on Artificial Intelligence, Computational Electronics, and Communication Systems (AICECS) – 2024</td></tr>
+            <tr>
+              <td class="middle">T&amp;F</td>
+              <td>Artificial Intelligence, Computation, Communication and Network Security (AICCoNS) – 2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <!-- EDIT: MEMBERSHIPS -->
-      <h3>Professional memberships</h3>
-      <ul>
-        <li><strong>IEEE</strong>, Graduate Student Member, 2022–present — Circuits and Systems Society (2022), Young Professionals (2024), Communications Society (2025), Engineering in Medicine and Biology Society (2025), Sensors Council (2025)</li>
-        <li><strong>Optica</strong>, Graduate Student Member, 2023–present</li>
+      <h3>Professional Association Memberships</h3>
+      <ul class="cv-list">
+        <li>
+          <div class="dated"><span><strong>Institute of Electrical and Electronics Engineers (IEEE)</strong>, Graduate Student Member</span> <span class="date">2022–Present</span></div>
+          <ul>
+            <li>Circuits and Systems Society (since 2022)</li>
+            <li>Young Professionals (since 2024)</li>
+            <li>Communications Society (since 2025)</li>
+            <li>Engineering in Medicine and Biology Society (since 2025)</li>
+            <li>Sensors Council (since 2025)</li>
+          </ul>
+        </li>
+        <li>
+          <div class="dated"><span><strong>Optica</strong>, Graduate Student Member</span> <span class="date">2023–Present</span></div>
+        </li>
       </ul>
     </section>
 
@@ -516,25 +628,39 @@
          ============================================================ -->
     <section id="learning" aria-labelledby="learning-heading">
       <h2 id="learning-heading">Additional Learning &amp; Certifications</h2>
-      <!-- EDIT: CERTIFICATIONS -->
-      <div class="entry">
-        <h3>Research Bioethics</h3>
-        <p class="meta">National Committee of Bioethics (NCBE), KACST · 2025</p>
-        <p>Ethics in human and animal research, informed consent, risk–benefit assessment and Saudi regulatory frameworks.</p>
-      </div>
-      <div class="entry">
-        <h3>Human Subjects and Bioethics Training — Stage 1 Basic Course</h3>
-        <p class="meta">Collaborative Institutional Training Initiative (CITI) Program · 2025</p>
-      </div>
-      <div class="entry">
-        <h3>Laboratory, Cleanroom and Laser Safety Training</h3>
-        <p class="meta">Health, Safety and Environment, KAUST · 2023–2024</p>
-        <p>Cleanroom and wet-bench safety, emergency preparedness, hazardous waste, laboratory safety and laser safety.</p>
-      </div>
-      <div class="entry">
-        <h3>Energy-Efficient Hardware Security Using Post-CMOS Nano-devices for Mobile Computing</h3>
-        <p class="meta">Global Initiative of Academic Networks (GIAN), IIT Roorkee · 2023</p>
-        <p>Instructed by Dr. Swaroop Ghosh (Pennsylvania State University); coordinated by Prof. Brajesh Kumar Kaushik.</p>
+      <!-- EDIT: CERTIFICATIONS (one <tr> per item) -->
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Additional learning and certifications">
+        <table class="cv-table table-learning">
+          <thead>
+            <tr>
+              <th scope="col" class="col-org">Organiser</th>
+              <th scope="col">Brief Description</th>
+              <th scope="col" class="col-year center">Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="middle">National Committee of Bioethics (NCBE), King Abdulaziz City for Science and Technology (KACST)</th>
+              <td>Completed the <em>Research Bioethics</em> online course via the NCBE platform, covering ethical principles in human and animal research, informed consent, risk–benefit assessment, protections for vulnerable populations, and regulatory frameworks for biomedical research in Saudi Arabia.</td>
+              <td class="center middle">2025</td>
+            </tr>
+            <tr>
+              <th scope="row" class="middle">Collaborative Institutional Training Initiative (CITI) Program</th>
+              <td>Completed the Stage&nbsp;1 Basic Course in <em>Human Subjects and Bioethics Training</em>, covering the history and ethics of human subjects research, informed consent, social and behavioral research for biomedical researchers, protections for vulnerable populations, and international perspectives on avoiding group harms.</td>
+              <td class="center middle">2025</td>
+            </tr>
+            <tr>
+              <th scope="row" class="middle">Health, Safety and Environment – KAUST, S.&nbsp;Arabia</th>
+              <td>Completed multiple institutional safety training programs, including: Cleanroom Introduction &amp; Wet Bench Safety Training, Cleanroom Safety &amp; Protocol Training, Emergency Incident Preparedness Training, Hazardous Waste Training, Laboratory Safety Equipment Training, Laboratory Safety Training, Laser Safety Awareness, and Laser Safety Training.</td>
+              <td class="center middle nowrap">2023–2024</td>
+            </tr>
+            <tr>
+              <th scope="row" class="middle">Global Initiative of Academic Networks (GIAN), India</th>
+              <td>Attended the course <em>“Energy-Efficient Hardware Security Using Post-CMOS Nano-devices for Mobile Computing”</em> at IIT Roorkee, instructed by Dr.&nbsp;Swaroop Ghosh (Pennsylvania State University) and coordinated by Prof.&nbsp;Brajesh Kumar Kaushik.</td>
+              <td class="center middle">2023</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -647,7 +773,7 @@
         return '';                        // drop formatting commands such as \textit, keep their text
       });
       s = s.replace(/\\([&%$#_{}])/g, '$1');
-      s = s.replace(/---/g, '—').replace(/--/g, '–').replace(/~/g, ' ');
+      s = s.replace(/---/g, '—').replace(/--/g, '–').replace(/~/g, ' ');
       s = s.replace(/[{}]/g, '');
       s = s.replace(/\s+/g, ' ').trim();
       return s.normalize ? s.normalize('NFC') : s;
