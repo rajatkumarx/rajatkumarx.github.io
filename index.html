@@ -1,22 +1,25 @@
 <!DOCTYPE html>
 <!--
   ============================================================
-  PERSONAL WEBSITE TEMPLATE  (single file: HTML + CSS together)
+  RAJAT KUMAR — PERSONAL WEBSITE  (one file: HTML + CSS + a small script)
   ============================================================
-  Everything on this page is SAMPLE CONTENT about a FICTIONAL
-  person ("Dr. Maya Tensfield"). Replace it with your own details.
+  FILES THIS PAGE USES (all must sit next to index.html, same folder):
+    index.html          this file
+    profile-photo.svg   placeholder photo (replace with your own, see guide 4.13)
+    cv.pdf              your CV exported from Overleaf (upload it yourself)
+    articles.bib        ┐
+    inproceedings.bib   ├ your Overleaf BibTeX files, uploaded unchanged.
+    misc.bib            ┘ The Publications section is built from them
+                          automatically every time someone opens the page.
 
   HOW THIS FILE IS ORGANISED
-    1. <head>      Page title, description and all the styling (CSS)
-    2. <header>    Name, title, photo, top navigation menu
-    3. <main>      One <section> per part of the page:
-                   about, education, research, publications,
-                   experience, projects, skills, awards, cv, contact
-    4. <footer>    Copyright line
+    1. <head>     page title, description, all styling (CSS)
+    2. <header>   name, title, photo, navigation menu
+    3. <main>     one <section> per part of the page
+    4. <footer>   copyright line
+    5. <script>   reads the .bib files and draws the publication list
 
-  Look for comments that start with  EDIT:  — those mark the
-  places you are expected to change. You can search for "EDIT:"
-  to jump between them.
+  Search for "EDIT:" to jump between the places you are expected to change.
   ============================================================
 -->
 <html lang="en">
@@ -25,154 +28,121 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- EDIT: The text shown in the browser tab and in search results -->
-  <title>Dr. Maya Tensfield — Environmental Data Scientist</title>
+  <title>Rajat Kumar — Ph.D. Scholar, Electrical and Computer Engineering, KAUST</title>
 
   <!-- EDIT: A one-sentence summary of you (used by search engines) -->
-  <meta name="description" content="Personal website of Dr. Maya Tensfield, environmental data scientist working on river flood forecasting and open climate data.">
+  <meta name="description" content="Rajat Kumar is a Ph.D. scholar at KAUST working on human body communication, wearable and body-centric electronics for digital health, and hardware security.">
 
   <style>
     /* ==========================================================
        EDIT: COLOURS AND FONTS
        Change the values below to restyle the whole website.
-       Colours are written as "hex codes" (e.g. #1f5f8b).
-       Pick new ones at https://htmlcolorcodes.com
        ========================================================== */
     :root {
-      --accent:        #1f5f8b;  /* links, headings underline, buttons */
-      --accent-dark:   #164766;  /* button colour when hovered          */
-      --text:          #1d232a;  /* main text colour                    */
-      --muted:         #55606b;  /* dates, small grey text              */
-      --background:    #ffffff;  /* page background                     */
-      --panel:         #f3f6f9;  /* background of header & cards        */
-      --border:        #d9e1e8;  /* thin lines around cards             */
+      --accent:        #0e6b6b;  /* links, heading underline, buttons, your name in papers */
+      --accent-dark:   #094c4c;  /* button colour when hovered                              */
+      --heading:       #7a4a1f;  /* section heading colour (brown, like the CV)             */
+      --text:          #1d232a;  /* main text colour                                        */
+      --muted:         #55606b;  /* dates, small grey text                                  */
+      --background:    #ffffff;  /* page background                                         */
+      --panel:         #f3f6f6;  /* background of header and cards                          */
+      --border:        #d9e1e3;  /* thin lines around cards                                 */
 
-      /* Fonts already installed on almost every device (no downloads needed) */
       --font-body:     system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-headings: Georgia, "Times New Roman", serif;
 
-      --max-width:     900px;    /* how wide the content column can get */
+      --max-width:     960px;
     }
 
-    /* ---------- Basic page setup (you rarely need to change this) ---------- */
+    /* ---------- Basic page setup ---------- */
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
     body {
-      margin: 0;
-      font-family: var(--font-body);
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: var(--text);
-      background: var(--background);
+      margin: 0; font-family: var(--font-body); font-size: 1.03rem; line-height: 1.65;
+      color: var(--text); background: var(--background);
     }
-
     h1, h2, h3 { font-family: var(--font-headings); line-height: 1.25; }
     a { color: var(--accent); }
     a:hover { color: var(--accent-dark); }
-    a:focus-visible, .button:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
-    }
+    a:focus-visible, .button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-    /* "Skip to content" link for keyboard and screen-reader users */
-    .skip-link {
-      position: absolute; left: -9999px; top: 0;
-      background: var(--accent); color: #fff; padding: 0.6rem 1rem; z-index: 100;
-    }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--accent); color: #fff; padding: .6rem 1rem; z-index: 100; }
     .skip-link:focus { left: 1rem; top: 1rem; }
-
     .container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.25rem; }
 
-    /* ---------- Sample-content notice banner ---------- */
-    .sample-notice {
-      background: #fff4d6; color: #5c4400; border-bottom: 1px solid #e8d18f;
-      font-size: 0.92rem; text-align: center; padding: 0.5rem 1rem;
-    }
-
-    /* ---------- Header: photo, name, title ---------- */
+    /* ---------- Header ---------- */
     .site-header { background: var(--panel); border-bottom: 1px solid var(--border); }
-    .hero {
-      display: flex; align-items: center; gap: 1.75rem;
-      padding: 2.5rem 0 1.5rem;
-    }
+    .hero { display: flex; align-items: center; gap: 1.75rem; padding: 2.5rem 0 1.5rem; }
     .hero img {
-      width: 150px; height: 150px; border-radius: 50%;
-      object-fit: cover; border: 4px solid #fff;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12); flex-shrink: 0;
+      width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.12); flex-shrink: 0;
     }
-    .hero h1 { margin: 0; font-size: 2.2rem; }
-    .hero .job-title { margin: 0.25rem 0 0; font-size: 1.15rem; color: var(--muted); }
-    .hero .tagline { margin: 0.6rem 0 0; }
-
-    /* ---------- Navigation menu ---------- */
-    .site-nav ul {
-      list-style: none; margin: 0; padding: 0 0 1rem;
-      display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem;
-    }
-    .site-nav a { text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    .hero h1 { margin: 0; font-size: 2.3rem; }
+    .hero .job-title { margin: .25rem 0 0; font-size: 1.12rem; color: var(--muted); }
+    .hero .tagline { margin: .6rem 0 0; }
+    .site-nav ul { list-style: none; margin: 0; padding: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .35rem 1.05rem; }
+    .site-nav a { text-decoration: none; font-weight: 600; font-size: .95rem; }
     .site-nav a:hover { text-decoration: underline; }
 
     /* ---------- Sections ---------- */
     main section { padding: 2.25rem 0; border-bottom: 1px solid var(--border); scroll-margin-top: 1rem; }
     main section:last-of-type { border-bottom: none; }
     main h2 {
-      margin-top: 0; font-size: 1.6rem;
-      padding-bottom: 0.35rem; border-bottom: 3px solid var(--accent);
-      display: inline-block;
+      margin-top: 0; font-size: 1.6rem; color: var(--heading);
+      padding-bottom: .35rem; border-bottom: 3px solid var(--accent); display: inline-block;
     }
-    h3 { font-size: 1.15rem; margin: 0 0 0.2rem; }
+    h3 { font-size: 1.12rem; margin: 1.2rem 0 .3rem; }
+    .entry { margin: 1.1rem 0; }
+    .entry h3 { margin: 0 0 .15rem; }
+    .entry .meta, .meta { color: var(--muted); font-size: .94rem; margin: 0 0 .3rem; }
+    .entry p { margin: .3rem 0; }
 
-    /* A single entry (one degree, one job, one project...) */
-    .entry { margin: 1.25rem 0; }
-    .entry .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.35rem; }
-    .entry p { margin: 0.35rem 0; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.05rem 1.2rem; }
+    .card h3 { margin: 0 0 .3rem; }
+    .card p { margin: .35rem 0; }
 
-    /* Publications list */
-    .publications { padding-left: 1.25rem; }
-    .publications li { margin-bottom: 0.9rem; }
-    .publications .venue { font-style: italic; }
+    .tag-list { list-style: none; padding: 0; margin: .3rem 0 .9rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+    .tag-list li { background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: .15rem .75rem; font-size: .92rem; }
 
-    /* Cards used for projects */
-    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
-    .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.1rem 1.2rem;
-    }
-    .card p { margin: 0.4rem 0; }
-
-    /* Skills shown as small "tags" */
-    .tag-list { list-style: none; padding: 0; margin: 0.4rem 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .tag-list li {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 999px; padding: 0.2rem 0.8rem; font-size: 0.93rem;
-    }
-
-    /* Buttons (CV download, email) */
     .button {
-      display: inline-block; background: var(--accent); color: #fff;
-      text-decoration: none; font-weight: 600; padding: 0.65rem 1.25rem;
-      border-radius: 8px; margin: 0.25rem 0.5rem 0.25rem 0;
+      display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+      padding: .65rem 1.25rem; border-radius: 8px; margin: .25rem .5rem .25rem 0;
     }
     .button:hover { background: var(--accent-dark); color: #fff; }
-
-    /* Profile links list */
     .link-list { list-style: none; padding: 0; }
-    .link-list li { margin: 0.35rem 0; }
+    .link-list li { margin: .35rem 0; }
 
-    .site-footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2rem 0; }
+    /* ---------- Publications (filled in by the script) ---------- */
+    .metrics { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; background: var(--panel); border: 1px solid var(--border);
+               border-radius: 10px; padding: .7rem 1rem; margin: .75rem 0 .25rem; font-weight: 600; }
+    .metrics span { white-space: nowrap; }
+    .pub-group h3 { font-size: 1.2rem; margin-top: 1.6rem; }
+    .pub-list { list-style: none; padding: 0; margin: 0; }
+    .pub-list li { display: grid; grid-template-columns: 3.4rem 1fr; gap: .5rem; margin: 0 0 .9rem; }
+    .pub-label { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .pub-body .me { color: var(--accent); font-weight: 700; }
+    .pub-body .venue { font-style: italic; }
+    .badge { display: inline-block; font-size: .8rem; font-weight: 600; background: #fff4d6; color: #5c4400;
+             border: 1px solid #e8d18f; border-radius: 999px; padding: 0 .55rem; margin-left: .25rem; white-space: nowrap; }
+    .pub-body details { margin-top: .2rem; font-size: .88rem; }
+    .pub-body summary { cursor: pointer; color: var(--accent); display: inline; }
+    .pub-body pre { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: .6rem .75rem;
+                    overflow-x: auto; font-size: .8rem; line-height: 1.45; white-space: pre; }
+    .notice { background: #fff4d6; border: 1px solid #e8d18f; color: #5c4400; border-radius: 8px; padding: .75rem 1rem; }
 
-    /* ---------- Phones and small screens ---------- */
+    .site-footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 2rem 0; }
+
     @media (max-width: 600px) {
       .hero { flex-direction: column; text-align: center; padding-top: 2rem; }
       .hero img { width: 120px; height: 120px; }
-      .hero h1 { font-size: 1.8rem; }
+      .hero h1 { font-size: 1.9rem; }
       .site-nav ul { justify-content: center; }
+      .pub-list li { grid-template-columns: 1fr; gap: 0; }
     }
-
-    /* ---------- Printing: hide the menu and banner ---------- */
     @media print {
-      .site-nav, .sample-notice, .skip-link { display: none; }
+      .site-nav, .skip-link, .pub-body details { display: none; }
       main section { break-inside: avoid; }
     }
   </style>
@@ -182,48 +152,37 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ============================================================
-       EDIT: SAMPLE NOTICE — delete this whole <div> (3 lines)
-       once you have replaced the sample content with your own.
-       ============================================================ -->
-  <div class="sample-notice" role="note">
-    This is a template filled with <strong>fictional sample content</strong>. Dr. Maya Tensfield, her publications and her history are invented.
-  </div>
-
-  <!-- ============================================================
        HEADER: PHOTO, NAME, TITLE, NAVIGATION
        ============================================================ -->
   <header class="site-header">
     <div class="container">
       <div class="hero">
-        <!-- EDIT: PROFILE PHOTO
-             src = the file name of your photo (must match exactly, including capitals)
-             alt = a short description of the photo, read aloud to blind visitors -->
-        <img src="profile-photo.svg" alt="Placeholder portrait showing the initials M T" width="150" height="150">
-
+        <!-- EDIT: PROFILE PHOTO (see guide 4.13) -->
+        <img src="profile-photo.svg" alt="Placeholder portrait showing the initials R K" width="150" height="150">
         <div>
           <!-- EDIT: YOUR NAME -->
-          <h1>Dr. Maya Tensfield</h1>
+          <h1>Rajat Kumar</h1>
           <!-- EDIT: YOUR PROFESSIONAL TITLE -->
-          <p class="job-title">Environmental Data Scientist · Postdoctoral Researcher</p>
-          <!-- EDIT: ONE-LINE TAGLINE (optional — delete this line if you don't want it) -->
-          <p class="tagline">I build open tools that help communities forecast and prepare for river floods.</p>
+          <p class="job-title">Ph.D. Scholar in Electrical and Computer Engineering · KAUST</p>
+          <!-- EDIT: ONE-LINE TAGLINE (optional) -->
+          <p class="tagline">Low-power wearable and body-centric electronics for digital health, built on human body communication.</p>
         </div>
       </div>
 
-      <!-- NAVIGATION MENU
-           Each line links to a section further down the page.
-           The part after # must match the section's id="..." exactly.
-           To remove a menu item, delete its whole <li>...</li> line. -->
+      <!-- NAVIGATION MENU: the text after # must match a section's id="..." -->
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
           <li><a href="#research">Research</a></li>
-          <li><a href="#publications">Publications</a></li>
+          <li><a href="#education">Education</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
+          <li><a href="#publications">Publications</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#awards">Awards</a></li>
+          <li><a href="#media">Media</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#service">Service</a></li>
+          <li><a href="#learning">Learning</a></li>
           <li><a href="#cv">CV</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -234,253 +193,385 @@
   <main id="main" class="container">
 
     <!-- ============================================================
-         SECTION: ABOUT ME
+         SECTION: ABOUT
          ============================================================ -->
     <section id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About me</h2>
-      <!-- EDIT: YOUR BIOGRAPHY. Each <p>...</p> is one paragraph. -->
+      <h2 id="about-heading">About</h2>
+      <!-- EDIT: YOUR BIOGRAPHY -->
       <p>
-        I am a postdoctoral researcher at the Lakeshore Institute of Technology, where I study how
-        machine learning and open data can make river flood forecasts faster and more reliable.
-        My work sits between hydrology, statistics and software engineering.
+        I am a Ph.D. student in Electrical and Computer Engineering with the Communication and Computing Systems
+        Laboratory (CCSL) at King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia.
+        My research focuses on low-power wearable and body-centric electronic systems for digital health.
       </p>
       <p>
-        Before my doctorate I spent two years as a data analyst for a regional water authority,
-        which taught me to care about tools that people outside research can actually use.
-        Outside work I volunteer with a local river clean-up group and teach introductory coding workshops.
+        My current work centres on human body communication for Internet of Bodies platforms, spanning body area
+        networks, mixed-signal and system-level design, sensing interfaces, data integrity in wearable devices, and
+        energy-efficient hardware for continuous health monitoring. My broader background includes hardware security,
+        spin-based circuits, and emerging technologies for sustainable and autonomous electronic systems.
+      </p>
+      <p>
+        I received the B.Tech. degree in Electronics and Communication Engineering from the National Institute of
+        Technology (NIT) Hamirpur, India, in 2019, and the M.Tech. degree in Electrical Engineering (VLSI) from the
+        Indian Institute of Technology (IIT) Mandi, India, in 2021.
       </p>
     </section>
 
     <!-- ============================================================
+         SECTION: RESEARCH
+         ============================================================ -->
+    <section id="research" aria-labelledby="research-heading">
+      <h2 id="research-heading">Research</h2>
+      <!-- EDIT: RESEARCH INTERESTS (one <li> per interest) -->
+      <h3>Interests</h3>
+      <ul class="tag-list">
+        <li>Human body communication</li>
+        <li>Internet of Bodies</li>
+        <li>Body area networks</li>
+        <li>Mixed-signal &amp; system-level design</li>
+        <li>Wearable sensing interfaces</li>
+        <li>Data integrity in wearables</li>
+        <li>Energy-efficient health-monitoring hardware</li>
+        <li>Hardware security</li>
+        <li>Spintronic circuits</li>
+        <li>Triboelectric energy harvesting</li>
+      </ul>
+
+      <!-- EDIT: RESEARCH THEMES (one <article class="card"> per theme) -->
+      <div class="card-grid">
+        <article class="card">
+          <h3>Human Body Communication for Digital Health</h3>
+          <p>Using the body as a communication and sensing channel for biocontact assurance, touch and surface detection, and body-channel authentication.</p>
+        </article>
+        <article class="card">
+          <h3>Wearable Behaviour Monitoring</h3>
+          <p>Lightweight wrist-worn systems and learning models for monitoring stereotypic repetitive behaviours such as upper-limb flapping.</p>
+        </article>
+        <article class="card">
+          <h3>Spintronic Hardware Security</h3>
+          <p>MTJ-based hardware Trojans, physically unclonable functions, logic locking, watermarking and polymorphic CMOS-MTJ logic.</p>
+        </article>
+        <article class="card">
+          <h3>Triboelectric Energy Harvesting</h3>
+          <p>Nanograting-enhanced flexible triboelectric nanogenerators for self-powered motion sensing and all-weather energy harvesting.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
          SECTION: EDUCATION
-         To add a degree: copy one whole <div class="entry"> ... </div>
-         block and paste it directly above or below another one.
          ============================================================ -->
     <section id="education" aria-labelledby="education-heading">
       <h2 id="education-heading">Education</h2>
 
       <!-- EDIT: DEGREE 1 -->
       <div class="entry">
-        <h3>PhD in Environmental Engineering</h3>
-        <p class="meta">Northbridge University · 2019 – 2023</p>
-        <p>Thesis: <em>Learning from sparse river gauges: data-driven flood forecasting for ungauged catchments.</em></p>
+        <h3>Ph.D. in Electrical and Computer Engineering</h3>
+        <p class="meta">King Abdullah University of Science and Technology (KAUST), Saudi Arabia · Ongoing · GPA 4.00/4.00</p>
+        <p>Communication and Computing Systems Laboratory (CCSL).</p>
       </div>
 
       <!-- EDIT: DEGREE 2 -->
       <div class="entry">
-        <h3>MSc in Applied Statistics</h3>
-        <p class="meta">University of Westmere · 2015 – 2016</p>
+        <h3>M.Tech. in Electrical Engineering — VLSI Design</h3>
+        <p class="meta">Indian Institute of Technology (IIT) Mandi, India · 2021 · GPA 8.68/10.00</p>
       </div>
 
       <!-- EDIT: DEGREE 3 -->
       <div class="entry">
-        <h3>BSc in Civil Engineering</h3>
-        <p class="meta">University of Westmere · 2011 – 2015</p>
+        <h3>B.Tech. in Electronics and Communication Engineering</h3>
+        <p class="meta">National Institute of Technology (NIT) Hamirpur, India · 2019 · GPA 8.73/10.00</p>
       </div>
     </section>
 
     <!-- ============================================================
-         SECTION: RESEARCH INTERESTS
-         Each <li>...</li> is one bullet point.
+         SECTION: EXPERIENCE
          ============================================================ -->
-    <section id="research" aria-labelledby="research-heading">
-      <h2 id="research-heading">Research interests</h2>
-      <!-- EDIT: YOUR RESEARCH INTERESTS -->
-      <ul>
-        <li>Flood forecasting with machine learning</li>
-        <li>Uncertainty quantification for environmental models</li>
-        <li>Open, reproducible climate and hydrology data pipelines</li>
-        <li>Communicating risk to non-specialist audiences</li>
-      </ul>
+    <section id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+
+      <h3>Research</h3>
+      <!-- EDIT: JOB 1 -->
+      <div class="entry">
+        <h3>Ph.D. Researcher</h3>
+        <p class="meta">Communication and Computing Systems Laboratory (CCSL), KAUST · Present</p>
+        <p>Human body communication and wearable systems for continuous health monitoring.</p>
+      </div>
+
+      <h3>Internships</h3>
+      <!-- EDIT: JOB 2 -->
+      <div class="entry">
+        <h3>Research Intern — Spintronics and Hardware Security</h3>
+        <p class="meta">KAUST, Saudi Arabia · 03/2022 – 08/2022</p>
+      </div>
+      <!-- EDIT: JOB 3 -->
+      <div class="entry">
+        <h3>Intern — VLSI Design and Telecommunication</h3>
+        <p class="meta">ALT Center, Uttar Pradesh, India · 06/2018 – 07/2018</p>
+      </div>
+
+      <h3>Teaching Assistantships</h3>
+      <!-- EDIT: JOB 4 -->
+      <div class="entry">
+        <h3>Teaching Assistant — IIT Bombay</h3>
+        <p class="meta">07/2021 – 02/2022</p>
+        <p>Microprocessor Lab; Analog Circuits Lab.</p>
+      </div>
+      <!-- EDIT: JOB 5 -->
+      <div class="entry">
+        <h3>Teaching Assistant — IIT Mandi</h3>
+        <p class="meta">08/2019 – 06/2021</p>
+        <p>Network Theory; Applied Electronics; Data Science-I; Applied Electronics Lab.</p>
+      </div>
     </section>
 
     <!-- ============================================================
          SECTION: PUBLICATIONS
-         Each publication is one <li> ... </li> block (4 lines).
-         Newest first is the usual order.
+         The list is NOT typed here. It is read from articles.bib,
+         inproceedings.bib and misc.bib by the script at the bottom
+         of this file. To change publications, upload new .bib files.
          ============================================================ -->
     <section id="publications" aria-labelledby="publications-heading">
       <h2 id="publications-heading">Publications</h2>
-      <ol class="publications" reversed>
 
-        <!-- EDIT: PUBLICATION 1 -->
-        <li>
-          <strong>Tensfield, M.</strong>, Oduya, K., &amp; Brandt, L. (2025).
-          Graph neural networks for flood forecasting in sparsely gauged river basins.
-          <span class="venue">Journal of Hydroinformatic Methods</span>, 12(3), 201–219.
-          <!-- OPTIONAL LINK: to add a link to the paper, put it here, for example:
-               <a href="https://doi.org/YOUR-DOI">DOI</a>  -->
-        </li>
-
-        <!-- EDIT: PUBLICATION 2 -->
-        <li>
-          <strong>Tensfield, M.</strong>, &amp; Varga, P. (2024).
-          Calibrated uncertainty for data-driven streamflow models.
-          <span class="venue">Water Systems Letters</span>, 8, 45–58.
-        </li>
-
-        <!-- EDIT: PUBLICATION 3 -->
-        <li>
-          Oduya, K., <strong>Tensfield, M.</strong>, &amp; Halloran, S. (2023).
-          An open benchmark dataset for regional flood prediction.
-          <span class="venue">Proceedings of the Workshop on Open Environmental Data</span>, 33–40.
-        </li>
-
-      </ol>
-    </section>
-
-    <!-- ============================================================
-         SECTION: PROFESSIONAL EXPERIENCE
-         Same structure as Education: one <div class="entry"> per job.
-         ============================================================ -->
-    <section id="experience" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Professional experience</h2>
-
-      <!-- EDIT: JOB 1 -->
-      <div class="entry">
-        <h3>Postdoctoral Researcher</h3>
-        <p class="meta">Lakeshore Institute of Technology · 2023 – present</p>
-        <p>Lead the development of an open-source flood forecasting toolkit used by three regional agencies. Supervise two master's students.</p>
+      <!-- EDIT: CITATION METRICS (update by hand from Google Scholar) -->
+      <div class="metrics">
+        <span>Citations: 200+</span>
+        <span>h-index: 10</span>
+        <span>i10-index: 10</span>
+        <span><a href="https://scholar.google.com/citations?user=5fVw1bMAAAAJ">Google Scholar profile</a></span>
       </div>
 
-      <!-- EDIT: JOB 2 -->
-      <div class="entry">
-        <h3>Graduate Research Assistant</h3>
-        <p class="meta">Northbridge University · 2019 – 2023</p>
-        <p>Built forecasting models for 40 river catchments and taught the undergraduate course "Data Analysis for Engineers".</p>
+      <!-- The script writes the totals into this paragraph -->
+      <p id="pub-summary" class="meta"></p>
+
+      <!-- The script replaces the contents of this box with the publication list -->
+      <div id="pub-container" aria-live="polite">
+        <p>Loading publications…</p>
       </div>
 
-      <!-- EDIT: JOB 3 -->
-      <div class="entry">
-        <h3>Data Analyst</h3>
-        <p class="meta">Westmere Regional Water Authority · 2016 – 2018</p>
-        <p>Automated weekly water-quality reporting, cutting preparation time from two days to two hours.</p>
-      </div>
-    </section>
+      <noscript>
+        <p class="notice">The publication list needs JavaScript. You can see all publications on
+        <a href="https://scholar.google.com/citations?user=5fVw1bMAAAAJ">Google Scholar</a>
+        or download the BibTeX files listed below.</p>
+      </noscript>
 
-    <!-- ============================================================
-         SECTION: PROJECTS
-         Each project is one <article class="card"> ... </article> block.
-         ============================================================ -->
-    <section id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
-      <div class="card-grid">
-
-        <!-- EDIT: PROJECT 1 -->
-        <article class="card">
-          <h3>RiverCast Toolkit</h3>
-          <p>An open-source toolkit that turns public rain and river-level data into 72-hour flood forecasts.</p>
-          <p class="meta">Python · Machine learning · Open data</p>
-          <!-- OPTIONAL LINK: <a href="https://github.com/USERNAME/rivercast">View code</a> -->
-        </article>
-
-        <!-- EDIT: PROJECT 2 -->
-        <article class="card">
-          <h3>Open Flood Benchmark</h3>
-          <p>A cleaned, documented dataset of 15 years of river measurements for comparing forecasting methods.</p>
-          <p class="meta">Data curation · Reproducibility</p>
-        </article>
-
-        <!-- EDIT: PROJECT 3 -->
-        <article class="card">
-          <h3>Community Flood Map Workshop</h3>
-          <p>A half-day workshop teaching residents to read flood-risk maps, run with a local library.</p>
-          <p class="meta">Outreach · Science communication</p>
-        </article>
-
-      </div>
+      <p class="meta">BibTeX files:
+        <a href="articles.bib">articles.bib</a> ·
+        <a href="inproceedings.bib">inproceedings.bib</a> ·
+        <a href="misc.bib">misc.bib</a>
+      </p>
     </section>
 
     <!-- ============================================================
          SECTION: SKILLS
-         Each <li>...</li> inside a list becomes one small "tag".
          ============================================================ -->
     <section id="skills" aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Skills</h2>
+      <h2 id="skills-heading">Skills and Tools</h2>
 
       <!-- EDIT: SKILL GROUP 1 -->
-      <h3>Technical</h3>
-      <ul class="tag-list">
-        <li>Python</li>
-        <li>R</li>
-        <li>SQL</li>
-        <li>Machine learning</li>
-        <li>Geographic information systems (GIS)</li>
-      </ul>
+      <h3>Hardware Description</h3>
+      <ul class="tag-list"><li>Verilog HDL</li><li>Verilog-A</li><li>VHDL</li></ul>
 
       <!-- EDIT: SKILL GROUP 2 -->
-      <h3>Professional</h3>
-      <ul class="tag-list">
-        <li>Teaching &amp; mentoring</li>
-        <li>Grant writing</li>
-        <li>Public speaking</li>
-      </ul>
+      <h3>Custom IC Design Tools</h3>
+      <ul class="tag-list"><li>Virtuoso</li><li>Spectre</li><li>Calibre (DRC, LVS, xRC)</li><li>Tanner</li></ul>
 
       <!-- EDIT: SKILL GROUP 3 -->
-      <h3>Languages</h3>
-      <ul class="tag-list">
-        <li>English (native)</li>
-        <li>Spanish (professional)</li>
+      <h3>FPGA &amp; HDL Simulation</h3>
+      <ul class="tag-list"><li>Xilinx Vivado &amp; ISE</li><li>ModelSim</li></ul>
+
+      <!-- EDIT: SKILL GROUP 4 -->
+      <h3>SPICE Circuit Simulators</h3>
+      <ul class="tag-list"><li>HSPICE</li><li>LTspice</li><li>Ngspice</li><li>OrCAD PSpice</li></ul>
+
+      <!-- EDIT: SKILL GROUP 5 -->
+      <h3>Embedded &amp; PCB Design</h3>
+      <ul class="tag-list"><li>Arduino IDE</li><li>Arm Keil</li><li>EasyEDA</li></ul>
+
+      <!-- EDIT: SKILL GROUP 6 -->
+      <h3>Physics &amp; Device Simulators</h3>
+      <ul class="tag-list"><li>COMSOL Multiphysics</li><li>Silvaco Victory Device</li><li>Visual TCAD</li></ul>
+
+      <!-- EDIT: SKILL GROUP 7 -->
+      <h3>Documentation &amp; Analysis</h3>
+      <ul class="tag-list"><li>MATLAB</li><li>Origin</li><li>LaTeX</li><li>Microsoft Office</li></ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: AWARDS
+         ============================================================ -->
+    <section id="awards" aria-labelledby="awards-heading">
+      <h2 id="awards-heading">Awards, Fellowships and Scholarships</h2>
+      <!-- EDIT: YOUR AWARDS (one <li> per award) -->
+      <ul>
+        <li>Dean's List for academic excellence, KAUST, 2024–2025 academic year, with a $2.5k incentive.</li>
+        <li>KAUST Fellowship supporting doctoral studies, with $75k annual funding.</li>
+        <li>PG Scholarship of ₹12k/month, All India Council for Technical Education (AICTE).</li>
+        <li>₹75k incentive under the Mukhyamantri Protsahan Yojana, Government of Himachal Pradesh, India.</li>
+        <li>Top Class Scholarship of approximately ₹100k/year, Ministry of Social Justice &amp; Empowerment, India.</li>
       </ul>
     </section>
 
     <!-- ============================================================
-         SECTION: AWARDS AND CERTIFICATIONS
+         SECTION: MEDIA COVERAGE
          ============================================================ -->
-    <section id="awards" aria-labelledby="awards-heading">
-      <h2 id="awards-heading">Awards and certifications</h2>
-      <!-- EDIT: YOUR AWARDS. Format: <li><strong>Year</strong> — Name, Organisation</li> -->
+    <section id="media" aria-labelledby="media-heading">
+      <h2 id="media-heading">Media Coverage</h2>
+      <!-- EDIT: MEDIA ITEMS -->
       <ul>
-        <li><strong>2025</strong> — Early Career Open Science Award, Society for Fictional Hydrology</li>
-        <li><strong>2023</strong> — Best Doctoral Thesis Prize, Northbridge University</li>
-        <li><strong>2022</strong> — Certified Instructor, Example Coding Workshops Foundation</li>
+        <li><a href="https://discovery.kaust.edu.sa/en/article/26447/self-aware-biosensors-boost-digital-health-monitoring/">“Self-aware biosensors boost digital health monitoring”</a> — <em>KAUST Discovery</em>, February 2026.</li>
+        <li><a href="https://www.youtube.com/watch?v=LXMD1U1E-R4">“KAUST develops smart medical patches for children with autism that monitor behavior and movement using artificial intelligence”</a> — Al Arabiya News Channel.</li>
+        <li><a href="https://discovery.kaust.edu.sa/en/article/20963/simulating-a-secure-future/">“Simulating a secure future”</a> — <em>KAUST Discovery</em>, April 2023.</li>
+        <li><a href="https://discovery.kaust.edu.sa/en/article/6661/hard-to-crack-hardware/">“Hard to crack hardware”</a> — <em>KAUST Discovery</em>, November 2022.</li>
       </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: EVENTS AND OUTREACH
+         ============================================================ -->
+    <section id="events" aria-labelledby="events-heading">
+      <h2 id="events-heading">Events and Outreach</h2>
+
+      <h3>National &amp; International</h3>
+      <!-- EDIT: EVENT ENTRIES (one <div class="entry"> per event) -->
+      <div class="entry">
+        <h3>Global Health Exhibition</h3>
+        <p class="meta">Riyadh, Saudi Arabia · 2025</p>
+        <p>Exhibited research on human body communication over four days at the Kingdom's largest health event.</p>
+      </div>
+      <div class="entry">
+        <h3>IEEE Smart Mobility</h3>
+        <p class="meta">Thuwal, Saudi Arabia · 2023</p>
+        <p>Attended technical sessions and co-managed an exhibition booth demonstrating AI- and radar-based smart mobility technologies.</p>
+      </div>
+      <div class="entry">
+        <h3>IEEE NANO</h3>
+        <p class="meta">Kerala, India · 2023</p>
+        <p>Delivered three presentations on spintronics-based circuit design and energy-efficient smart coating technologies.</p>
+      </div>
+      <div class="entry">
+        <h3>IEEE APCCAS</h3>
+        <p class="meta">Shenzhen, China · 2022</p>
+        <p>Presented work on hardware Trojans using spin–orbit torque-assisted magnetic tunnel junctions for high-speed digital circuits.</p>
+      </div>
+
+      <h3>Institutional (KAUST)</h3>
+      <div class="entry">
+        <h3>Open Medical Day</h3>
+        <p class="meta">KAUST · 2026</p>
+        <p>Ran a live demonstration booth presenting human body communication prototypes.</p>
+      </div>
+      <div class="entry">
+        <h3>KCSH Conference: Shaping the Future of Smart Health</h3>
+        <p class="meta">KAUST · 2025</p>
+        <p>Presented the poster <em>“Sensor Integration via Human Body Communication for Smart Health Monitoring”</em> and managed a live demonstration booth, engaging attendees including His Royal Highness Prince Sultan bin Salman bin Abdulaziz Al Saud.</p>
+      </div>
+      <div class="entry">
+        <h3>Future of Semiconductor Forum</h3>
+        <p class="meta">KAUST · 2025</p>
+        <p>Presented the poster <em>“Silicon Meets Skin: Mixed-Signal Transceivers Powering the Internet of Bodies Revolution.”</em></p>
+      </div>
+      <div class="entry">
+        <h3>Brain Awareness Week</h3>
+        <p class="meta">KAUST · 2025</p>
+        <p>Presented the poster <em>“SPARK: Social and Personal Adaptive Response Kit — Igniting Child Development with AI and Sensor Technology”</em> with a live prototype demonstration.</p>
+      </div>
+      <div class="entry">
+        <h3>6G Summit</h3>
+        <p class="meta">KAUST · 2024</p>
+        <p>Attended technical sessions on next-generation wireless systems relevant to body-area and ubiquitous networks.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: PROFESSIONAL SERVICE (peer review + memberships)
+         ============================================================ -->
+    <section id="service" aria-labelledby="service-heading">
+      <h2 id="service-heading">Professional Service</h2>
+
+      <!-- EDIT: PEER REVIEW -->
+      <h3>Peer review — journals</h3>
+      <ul>
+        <li><strong>IEEE:</strong> IEEE Access; IEEE Sensors Letters</li>
+        <li><strong>Elsevier:</strong> Microelectronic Engineering; Results in Engineering; Cogent Engineering; Memories – Materials, Devices, Circuits and Systems</li>
+        <li><strong>Springer:</strong> Discover Applied Sciences</li>
+      </ul>
+      <h3>Peer review — conferences</h3>
+      <ul>
+        <li>IEEE International Symposium on Circuits and Systems (ISCAS), 2024</li>
+        <li>IEEE International Conference on Artificial Intelligence, Computational Electronics, and Communication Systems (AICECS), 2024</li>
+        <li>Artificial Intelligence, Computation, Communication and Network Security (AICCoNS), Taylor &amp; Francis, 2026</li>
+      </ul>
+
+      <!-- EDIT: MEMBERSHIPS -->
+      <h3>Professional memberships</h3>
+      <ul>
+        <li><strong>IEEE</strong>, Graduate Student Member, 2022–present — Circuits and Systems Society (2022), Young Professionals (2024), Communications Society (2025), Engineering in Medicine and Biology Society (2025), Sensors Council (2025)</li>
+        <li><strong>Optica</strong>, Graduate Student Member, 2023–present</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: ADDITIONAL LEARNING & CERTIFICATIONS
+         ============================================================ -->
+    <section id="learning" aria-labelledby="learning-heading">
+      <h2 id="learning-heading">Additional Learning &amp; Certifications</h2>
+      <!-- EDIT: CERTIFICATIONS -->
+      <div class="entry">
+        <h3>Research Bioethics</h3>
+        <p class="meta">National Committee of Bioethics (NCBE), KACST · 2025</p>
+        <p>Ethics in human and animal research, informed consent, risk–benefit assessment and Saudi regulatory frameworks.</p>
+      </div>
+      <div class="entry">
+        <h3>Human Subjects and Bioethics Training — Stage 1 Basic Course</h3>
+        <p class="meta">Collaborative Institutional Training Initiative (CITI) Program · 2025</p>
+      </div>
+      <div class="entry">
+        <h3>Laboratory, Cleanroom and Laser Safety Training</h3>
+        <p class="meta">Health, Safety and Environment, KAUST · 2023–2024</p>
+        <p>Cleanroom and wet-bench safety, emergency preparedness, hazardous waste, laboratory safety and laser safety.</p>
+      </div>
+      <div class="entry">
+        <h3>Energy-Efficient Hardware Security Using Post-CMOS Nano-devices for Mobile Computing</h3>
+        <p class="meta">Global Initiative of Academic Networks (GIAN), IIT Roorkee · 2023</p>
+        <p>Instructed by Dr. Swaroop Ghosh (Pennsylvania State University); coordinated by Prof. Brajesh Kumar Kaushik.</p>
+      </div>
     </section>
 
     <!-- ============================================================
          SECTION: CV DOWNLOAD
-         The button opens the file "cv.pdf" stored next to index.html.
-         Easiest way to update: upload your own PDF named exactly cv.pdf
-         (it replaces the sample). No change to this file is needed.
+         Upload your Overleaf PDF named exactly cv.pdf next to index.html.
+         Until it exists, the script hides the button and shows a note.
          ============================================================ -->
     <section id="cv" aria-labelledby="cv-heading">
-      <h2 id="cv-heading">Curriculum vitae</h2>
+      <h2 id="cv-heading">Curriculum Vitae</h2>
       <!-- EDIT: SENTENCE ABOVE THE BUTTON -->
-      <p>A full CV with all publications, talks and teaching is available as a PDF.</p>
-      <a class="button" href="cv.pdf" download>Download CV (PDF)</a>
+      <p>The full CV, including references, is available as a PDF.</p>
+      <p id="cv-download"><a class="button" href="cv.pdf" download>Download CV (PDF)</a></p>
     </section>
 
     <!-- ============================================================
          SECTION: CONTACT AND PROFILE LINKS
-         Email works with a "mailto:" link: clicking it opens the
-         visitor's own email program. (A static website cannot
-         process a contact form by itself, so there is no form here.)
          ============================================================ -->
     <section id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Contact</h2>
-      <p>I am happy to hear about collaborations, speaking invitations and student projects.</p>
+      <p>I welcome questions about collaborations, research and speaking invitations.</p>
 
-      <!-- EDIT: YOUR EMAIL — change it in BOTH places on the next line
-           (after "mailto:" and between > and <) -->
-      <p><a class="button" href="mailto:maya.tensfield@example.com">Email me</a>
-         <span>maya.tensfield@example.com</span></p>
+      <!-- EDIT: YOUR EMAIL — change it in BOTH places on the next line -->
+      <p><a class="button" href="mailto:rajat.kumar@kaust.edu.sa">Email me</a>
+         <span>rajat.kumar@kaust.edu.sa</span></p>
 
-      <!-- EDIT: OPTIONAL WORK ADDRESS — use an office/department address, never your home address.
-           Delete this <p>...</p> if you don't want it. -->
-      <p>Department of Environmental Engineering, Lakeshore Institute of Technology (fictional)</p>
+      <!-- EDIT: LOCATION (city level only — never a home address) -->
+      <p>CCSL, CEMSE Division, KAUST, Thuwal, Saudi Arabia</p>
 
       <h3>Find me online</h3>
-      <!-- EDIT: PROFILE LINKS
-           Each link currently goes to the website's home page as a safe placeholder.
-           Replace the address inside href="..." with YOUR profile address, e.g.
-             GitHub:   https://github.com/USERNAME
-             LinkedIn: https://www.linkedin.com/in/YOUR-NAME
-           To remove a link, delete its whole <li>...</li> line. -->
+      <!-- EDIT: PROFILE LINKS (one <li> per link) -->
       <ul class="link-list">
-        <li><a href="https://github.com/">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
-        <li><a href="https://orcid.org/">ORCID</a></li>
-        <li><a href="https://scholar.google.com/">Google Scholar</a></li>
+        <li><a href="https://github.com/rajatkumarx">GitHub — rajatkumarx</a></li>
+        <li><a href="https://linkedin.com/in/rajat-kumar">LinkedIn</a></li>
+        <li><a href="https://orcid.org/0000-0002-8049-4092">ORCID — 0000-0002-8049-4092</a></li>
+        <li><a href="https://www.researchgate.net/profile/Rajat-Kumar-70">ResearchGate</a></li>
+        <li><a href="https://scholar.google.com/citations?user=5fVw1bMAAAAJ">Google Scholar</a></li>
       </ul>
     </section>
 
@@ -489,8 +580,314 @@
   <footer class="site-footer">
     <div class="container">
       <!-- EDIT: FOOTER TEXT -->
-      <p>© 2026 Maya Tensfield (fictional sample). Built with GitHub Pages.</p>
+      <p>© 2026 Rajat Kumar. Built with GitHub Pages.</p>
     </div>
   </footer>
+
+  <!-- ==============================================================
+       PUBLICATION LOADER
+       Reads the .bib files and builds the Publications section.
+       You normally only need to touch the SETTINGS block below.
+       ============================================================== -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ===== EDIT: PUBLICATION SETTINGS ===================================== */
+
+    // The .bib files to read, in order. They must sit next to index.html
+    // and the names must match exactly (lowercase, including ".bib").
+    var BIB_FILES = ['articles.bib', 'inproceedings.bib', 'misc.bib'];
+
+    // How entries are grouped. Each group collects one BibTeX entry type
+    // (@article, @inproceedings, @misc), like \printbibliography[type=...]
+    // in your CV. Numbers count down (J13, J12, …) in file order, as in the CV.
+    var GROUPS = [
+      { type: 'article',       title: 'Journal Articles',                            prefix: 'J', countLabel: 'journal articles' },
+      { type: 'inproceedings', title: 'Conference / Workshop / Symposium Proceedings', prefix: 'C', countLabel: 'conference papers' },
+      { type: 'misc',          title: 'Submitted and Accepted',                      prefix: 'M', countLabel: 'submitted / accepted' }
+    ];
+    // Entries of any other type (e.g. @book, @incollection) go here.
+    var OTHER_GROUP = { title: 'Other Publications', prefix: 'O', countLabel: 'other' };
+
+    // Your name is highlighted in author lists when the family name matches
+    // and the first given name starts with this letter.
+    var MY_FAMILY_NAME = 'Kumar';
+    var MY_FIRST_INITIAL = 'R';
+
+    /* ===== END OF SETTINGS ================================================= */
+
+    var container = document.getElementById('pub-container');
+    var summary = document.getElementById('pub-summary');
+
+    // ---------- Small helpers ----------
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // Values such as "X", "XX" or "xxx--xxx" are placeholders and are hidden.
+    function isPlaceholder(v) {
+      return !v || /^\s*x+\s*(-+\s*x+)?\s*$/i.test(v);
+    }
+
+    // Turn LaTeX text into plain text: accents, escaped symbols, dashes, braces.
+    var ACCENT_MARKS = { "'": '́', '`': '̀', '^': '̂', '"': '̈', '~': '̃',
+                         '=': '̄', '.': '̇', 'u': '̆', 'v': '̌', 'H': '̋',
+                         'c': '̧', 'k': '̨' };
+    var SPECIAL = { ss: 'ß', o: 'ø', O: 'Ø', ae: 'æ', AE: 'Æ', aa: 'å', AA: 'Å', l: 'ł', L: 'Ł', i: 'ı', j: 'ȷ',
+                    oe: 'œ', OE: 'Œ', textendash: '–', textemdash: '—', LaTeX: 'LaTeX', TeX: 'TeX' };
+    function cleanLatex(s) {
+      if (!s) return '';
+      s = s.replace(/\{\\([a-zA-Z]+)\}/g, function (m, c) { return SPECIAL[c] !== undefined ? SPECIAL[c] : m; });
+      s = s.replace(/\\(['`^"~=.])\s*\{?\s*\\?([a-zA-Z])\s*\}?/g, function (m, a, ch) { return ch + ACCENT_MARKS[a]; });
+      s = s.replace(/\\([uvHck])\s*\{\s*\\?([a-zA-Z])\s*\}/g, function (m, a, ch) { return ch + ACCENT_MARKS[a]; });
+      s = s.replace(/\\([a-zA-Z]+)(?![a-zA-Z])\s*/g, function (m, c) {
+        if (SPECIAL[c] !== undefined) return SPECIAL[c];
+        return '';                        // drop formatting commands such as \textit, keep their text
+      });
+      s = s.replace(/\\([&%$#_{}])/g, '$1');
+      s = s.replace(/---/g, '—').replace(/--/g, '–').replace(/~/g, ' ');
+      s = s.replace(/[{}]/g, '');
+      s = s.replace(/\s+/g, ' ').trim();
+      return s.normalize ? s.normalize('NFC') : s;
+    }
+
+    // ---------- BibTeX parser ----------
+    // Returns a list of { type, key, fields, raw } in file order.
+    function parseBib(text) {
+      var entries = [], strings = {}, i = 0, n = text.length;
+      while (i < n) {
+        var at = text.indexOf('@', i);
+        if (at < 0) break;
+        var head = /^@\s*([a-zA-Z]+)\s*([{(])/.exec(text.slice(at, at + 60));
+        if (!head) { i = at + 1; continue; }
+        var type = head[1].toLowerCase();
+        var openCh = head[2], closeCh = openCh === '{' ? '}' : ')';
+        var start = at + head[0].length, j = start, depth = 1;
+        while (j < n && depth > 0) {
+          var c = text[j];
+          if (c === '\\') { j += 2; continue; }
+          if (c === openCh) depth++;
+          else if (c === closeCh) depth--;
+          j++;
+        }
+        var body = text.slice(start, j - 1);
+        var raw = text.slice(at, j);
+        i = j;
+        if (type === 'comment' || type === 'preamble') continue;
+        if (type === 'string') {
+          var sf = parseFields(body, strings);
+          for (var k in sf) strings[k] = sf[k];
+          continue;
+        }
+        var comma = body.indexOf(',');
+        var key = (comma < 0 ? body : body.slice(0, comma)).trim();
+        var fields = comma < 0 ? {} : parseFields(body.slice(comma + 1), strings);
+        entries.push({ type: type, key: key, fields: fields, raw: raw.trim() });
+      }
+      return entries;
+    }
+
+    function parseFields(s, strings) {
+      var f = {}, i = 0, n = s.length;
+      while (i < n) {
+        while (i < n && /[\s,]/.test(s[i])) i++;
+        var m = /^([A-Za-z][\w\-:.]*)\s*=\s*/.exec(s.slice(i));
+        if (!m) break;
+        var name = m[1].toLowerCase();
+        i += m[0].length;
+        var parts = [];
+        while (i < n) {
+          while (i < n && /\s/.test(s[i])) i++;
+          var c = s[i];
+          if (c === '{') {
+            var d = 1, k = i + 1;
+            while (k < n && d > 0) {
+              if (s[k] === '\\') { k += 2; continue; }
+              if (s[k] === '{') d++; else if (s[k] === '}') d--;
+              k++;
+            }
+            parts.push(s.slice(i + 1, k - 1)); i = k;
+          } else if (c === '"') {
+            var d2 = 0, k2 = i + 1;
+            while (k2 < n && !(s[k2] === '"' && d2 === 0)) {
+              if (s[k2] === '\\') { k2 += 2; continue; }
+              if (s[k2] === '{') d2++; else if (s[k2] === '}') d2--;
+              k2++;
+            }
+            parts.push(s.slice(i + 1, k2)); i = k2 + 1;
+          } else {
+            var w = /^[^\s,#}]+/.exec(s.slice(i));
+            if (!w) break;
+            var word = w[0];
+            parts.push(strings[word.toLowerCase()] !== undefined ? strings[word.toLowerCase()] : word);
+            i += word.length;
+          }
+          while (i < n && /\s/.test(s[i])) i++;
+          if (s[i] === '#') { i++; continue; }
+          break;
+        }
+        f[name] = parts.join('');
+      }
+      return f;
+    }
+
+    // ---------- Authors ----------
+    function splitAuthors(s) {
+      var out = [], depth = 0, cur = '', i = 0;
+      while (i < s.length) {
+        var c = s[i];
+        if (c === '{') depth++;
+        if (c === '}') depth--;
+        if (depth === 0) {
+          var m = /^\s+and\s+/i.exec(s.slice(i));
+          if (m) { out.push(cur); cur = ''; i += m[0].length; continue; }
+        }
+        cur += c; i++;
+      }
+      if (cur.trim()) out.push(cur);
+      return out.map(function (a) { return a.trim(); });
+    }
+
+    function formatName(raw) {
+      if (/^others$/i.test(raw)) return { text: 'et al.', me: false };
+      var first, last;
+      var parts = raw.split(',');
+      if (parts.length >= 2) {
+        last = parts[0];
+        first = parts[parts.length - 1];
+      } else {
+        var words = raw.trim().split(/\s+/);
+        last = words.pop();
+        first = words.join(' ');
+      }
+      last = cleanLatex(last); first = cleanLatex(first);
+      var initials = first.split(/\s+/).filter(Boolean).map(function (w) {
+        return w.split('-').map(function (p) {
+          var ch = Array.from(p.replace(/\./g, ''))[0];
+          return ch ? ch.toUpperCase() + '.' : '';
+        }).join('-');
+      }).join(' ');
+      var me = last.toLowerCase() === MY_FAMILY_NAME.toLowerCase() &&
+               initials.charAt(0).toUpperCase() === MY_FIRST_INITIAL.toUpperCase();
+      return { text: (initials ? initials + ' ' : '') + last, me: me };
+    }
+
+    function formatAuthors(field) {
+      var names = splitAuthors(field || '').map(formatName).map(function (a) {
+        var t = escapeHtml(a.text).replace(/ /g, '&nbsp;');
+        return a.me ? '<span class="me">' + t + '</span>' : t;
+      });
+      if (names.length <= 1) return names.join('');
+      if (names.length === 2) return names[0] + ' and ' + names[1];
+      return names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1];
+    }
+
+    // ---------- One entry → HTML ----------
+    function entryHtml(e, label) {
+      var f = e.fields, bits = [];
+      function val(name) { return isPlaceholder(f[name]) ? '' : cleanLatex(f[name]); }
+
+      var authors = formatAuthors(f.author || f.editor);
+      var title = val('title');
+      var journal = val('journal'), booktitle = val('booktitle'), howpub = val('howpublished');
+      var volume = val('volume'), number = val('number'), pages = val('pages'), year = val('year'), month = val('month');
+
+      var head = authors ? authors + ', ' : '';
+      head += '“' + escapeHtml(title) + ',”';
+
+      if (journal) bits.push('<span class="venue">' + escapeHtml(journal) + '</span>');
+      else if (booktitle) bits.push('in <span class="venue">' + escapeHtml(booktitle) + '</span>');
+      else if (howpub) bits.push(escapeHtml(howpub));
+      if (volume) bits.push('vol. ' + escapeHtml(volume));
+      if (number) bits.push('no. ' + escapeHtml(number));
+      if (pages) {
+        var p = pages.replace(/\s*[-–]+\s*/g, '–');
+        bits.push(/–/.test(p) ? 'pp. ' + escapeHtml(p) : 'Art. no. ' + escapeHtml(p));
+      }
+      if (year) bits.push(escapeHtml((month ? month + ' ' : '') + year));
+
+      var html = head + ' ' + bits.join(', ') + '.';
+
+      var note = val('note').replace(/^\(\s*/, '').replace(/\s*\)$/, '');
+      if (note) html += ' <span class="badge">' + escapeHtml(note) + '</span>';
+
+      var doi = val('doi').replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
+      if (doi) html += ' <a href="https://doi.org/' + encodeURI(doi) + '">DOI</a>';
+      var url = f.url ? f.url.trim() : '';
+      if (/^https?:\/\//i.test(url)) html += ' <a href="' + escapeHtml(url) + '">Link</a>';
+
+      html += '<details><summary>BibTeX</summary><pre>' + escapeHtml(e.raw) + '</pre></details>';
+
+      return '<li id="pub-' + escapeHtml(e.key) + '"><span class="pub-label">[' + escapeHtml(label) + ']</span>' +
+             '<div class="pub-body">' + html + '</div></li>';
+    }
+
+    // ---------- Build the whole section ----------
+    function render(entries, failed) {
+      var buckets = GROUPS.map(function (g) { return { g: g, items: [] }; });
+      var other = { g: OTHER_GROUP, items: [] };
+      var seen = {};
+      entries.forEach(function (e) {
+        if (seen[e.key]) return;          // the same key in two files is shown once
+        seen[e.key] = true;
+        var b = buckets.filter(function (x) { return x.g.type === e.type; })[0] || other;
+        b.items.push(e);
+      });
+      if (other.items.length) buckets.push(other);
+
+      var html = '', counts = [];
+      buckets.forEach(function (b) {
+        if (!b.items.length) return;
+        var total = b.items.length;
+        counts.push(total + ' ' + b.g.countLabel);
+        html += '<div class="pub-group"><h3>' + escapeHtml(b.g.title) + '</h3><ol class="pub-list">';
+        b.items.forEach(function (e, idx) {
+          var num = total - idx;
+          html += entryHtml(e, b.g.prefix + (num < 10 ? '0' : '') + num);
+        });
+        html += '</ol></div>';
+      });
+
+      if (failed.length) {
+        html = '<p class="notice">Could not load: ' + failed.map(escapeHtml).join(', ') +
+               '. Check that the file is uploaded next to index.html with exactly this name.</p>' + html;
+      }
+      container.innerHTML = html || '<p class="notice">No publications were found in the .bib files.</p>';
+      summary.textContent = counts.join(' · ');
+    }
+
+    function showLoadError() {
+      var local = location.protocol === 'file:';
+      container.innerHTML = '<p class="notice">' + (local
+        ? 'Publications cannot be shown when index.html is opened directly from your computer, because browsers block pages from reading local files. They appear once the site is published on GitHub Pages.'
+        : 'The publication list could not be loaded. Check that ' + BIB_FILES.map(escapeHtml).join(', ') +
+          ' are uploaded next to index.html with exactly these names.') + '</p>';
+    }
+
+    // ---------- Load the files ----------
+    if (!window.fetch) { showLoadError(); return; }
+    Promise.all(BIB_FILES.map(function (file) {
+      return fetch(file, { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (text) { return { file: file, entries: parseBib(text) }; },
+              function () { return { file: file, failed: true }; });
+    })).then(function (results) {
+      var entries = [], failed = [];
+      results.forEach(function (r) { if (r.failed) failed.push(r.file); else entries = entries.concat(r.entries); });
+      if (failed.length === results.length) { showLoadError(); return; }
+      render(entries, failed);
+    });
+
+    // ---------- Hide the CV button until cv.pdf has been uploaded ----------
+    var cvBox = document.getElementById('cv-download');
+    if (cvBox && location.protocol !== 'file:') {
+      fetch('cv.pdf', { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) cvBox.innerHTML = '<span class="meta">The CV PDF will be available here soon.</span>';
+      }, function () { /* network problem: leave the button as it is */ });
+    }
+  })();
+  </script>
 </body>
 </html>
