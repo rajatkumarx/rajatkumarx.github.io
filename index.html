@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  PERSONAL WEBSITE TEMPLATE  (single file: HTML + CSS together)
+  ============================================================
+  Everything on this page is SAMPLE CONTENT about a FICTIONAL
+  person ("Dr. Maya Tensfield"). Replace it with your own details.
+
+  HOW THIS FILE IS ORGANISED
+    1. <head>      Page title, description and all the styling (CSS)
+    2. <header>    Name, title, photo, top navigation menu
+    3. <main>      One <section> per part of the page:
+                   about, education, research, publications,
+                   experience, projects, skills, awards, cv, contact
+    4. <footer>    Copyright line
+
+  Look for comments that start with  EDIT:  — those mark the
+  places you are expected to change. You can search for "EDIT:"
+  to jump between them.
+  ============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT: The text shown in the browser tab and in search results -->
+  <title>Dr. Maya Tensfield — Environmental Data Scientist</title>
+
+  <!-- EDIT: A one-sentence summary of you (used by search engines) -->
+  <meta name="description" content="Personal website of Dr. Maya Tensfield, environmental data scientist working on river flood forecasting and open climate data.">
+
+  <style>
+    /* ==========================================================
+       EDIT: COLOURS AND FONTS
+       Change the values below to restyle the whole website.
+       Colours are written as "hex codes" (e.g. #1f5f8b).
+       Pick new ones at https://htmlcolorcodes.com
+       ========================================================== */
+    :root {
+      --accent:        #1f5f8b;  /* links, headings underline, buttons */
+      --accent-dark:   #164766;  /* button colour when hovered          */
+      --text:          #1d232a;  /* main text colour                    */
+      --muted:         #55606b;  /* dates, small grey text              */
+      --background:    #ffffff;  /* page background                     */
+      --panel:         #f3f6f9;  /* background of header & cards        */
+      --border:        #d9e1e8;  /* thin lines around cards             */
+
+      /* Fonts already installed on almost every device (no downloads needed) */
+      --font-body:     system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-headings: Georgia, "Times New Roman", serif;
+
+      --max-width:     900px;    /* how wide the content column can get */
+    }
+
+    /* ---------- Basic page setup (you rarely need to change this) ---------- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--background);
+    }
+
+    h1, h2, h3 { font-family: var(--font-headings); line-height: 1.25; }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-dark); }
+    a:focus-visible, .button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* "Skip to content" link for keyboard and screen-reader users */
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--accent); color: #fff; padding: 0.6rem 1rem; z-index: 100;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.25rem; }
+
+    /* ---------- Sample-content notice banner ---------- */
+    .sample-notice {
+      background: #fff4d6; color: #5c4400; border-bottom: 1px solid #e8d18f;
+      font-size: 0.92rem; text-align: center; padding: 0.5rem 1rem;
+    }
+
+    /* ---------- Header: photo, name, title ---------- */
+    .site-header { background: var(--panel); border-bottom: 1px solid var(--border); }
+    .hero {
+      display: flex; align-items: center; gap: 1.75rem;
+      padding: 2.5rem 0 1.5rem;
+    }
+    .hero img {
+      width: 150px; height: 150px; border-radius: 50%;
+      object-fit: cover; border: 4px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12); flex-shrink: 0;
+    }
+    .hero h1 { margin: 0; font-size: 2.2rem; }
+    .hero .job-title { margin: 0.25rem 0 0; font-size: 1.15rem; color: var(--muted); }
+    .hero .tagline { margin: 0.6rem 0 0; }
+
+    /* ---------- Navigation menu ---------- */
+    .site-nav ul {
+      list-style: none; margin: 0; padding: 0 0 1rem;
+      display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem;
+    }
+    .site-nav a { text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    .site-nav a:hover { text-decoration: underline; }
+
+    /* ---------- Sections ---------- */
+    main section { padding: 2.25rem 0; border-bottom: 1px solid var(--border); scroll-margin-top: 1rem; }
+    main section:last-of-type { border-bottom: none; }
+    main h2 {
+      margin-top: 0; font-size: 1.6rem;
+      padding-bottom: 0.35rem; border-bottom: 3px solid var(--accent);
+      display: inline-block;
+    }
+    h3 { font-size: 1.15rem; margin: 0 0 0.2rem; }
+
+    /* A single entry (one degree, one job, one project...) */
+    .entry { margin: 1.25rem 0; }
+    .entry .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.35rem; }
+    .entry p { margin: 0.35rem 0; }
+
+    /* Publications list */
+    .publications { padding-left: 1.25rem; }
+    .publications li { margin-bottom: 0.9rem; }
+    .publications .venue { font-style: italic; }
+
+    /* Cards used for projects */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.1rem 1.2rem;
+    }
+    .card p { margin: 0.4rem 0; }
+
+    /* Skills shown as small "tags" */
+    .tag-list { list-style: none; padding: 0; margin: 0.4rem 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag-list li {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 999px; padding: 0.2rem 0.8rem; font-size: 0.93rem;
+    }
+
+    /* Buttons (CV download, email) */
+    .button {
+      display: inline-block; background: var(--accent); color: #fff;
+      text-decoration: none; font-weight: 600; padding: 0.65rem 1.25rem;
+      border-radius: 8px; margin: 0.25rem 0.5rem 0.25rem 0;
+    }
+    .button:hover { background: var(--accent-dark); color: #fff; }
+
+    /* Profile links list */
+    .link-list { list-style: none; padding: 0; }
+    .link-list li { margin: 0.35rem 0; }
+
+    .site-footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2rem 0; }
+
+    /* ---------- Phones and small screens ---------- */
+    @media (max-width: 600px) {
+      .hero { flex-direction: column; text-align: center; padding-top: 2rem; }
+      .hero img { width: 120px; height: 120px; }
+      .hero h1 { font-size: 1.8rem; }
+      .site-nav ul { justify-content: center; }
+    }
+
+    /* ---------- Printing: hide the menu and banner ---------- */
+    @media print {
+      .site-nav, .sample-notice, .skip-link { display: none; }
+      main section { break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================================================
+       EDIT: SAMPLE NOTICE — delete this whole <div> (3 lines)
+       once you have replaced the sample content with your own.
+       ============================================================ -->
+  <div class="sample-notice" role="note">
+    This is a template filled with <strong>fictional sample content</strong>. Dr. Maya Tensfield, her publications and her history are invented.
+  </div>
+
+  <!-- ============================================================
+       HEADER: PHOTO, NAME, TITLE, NAVIGATION
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="hero">
+        <!-- EDIT: PROFILE PHOTO
+             src = the file name of your photo (must match exactly, including capitals)
+             alt = a short description of the photo, read aloud to blind visitors -->
+        <img src="profile-photo.svg" alt="Placeholder portrait showing the initials M T" width="150" height="150">
+
+        <div>
+          <!-- EDIT: YOUR NAME -->
+          <h1>Dr. Maya Tensfield</h1>
+          <!-- EDIT: YOUR PROFESSIONAL TITLE -->
+          <p class="job-title">Environmental Data Scientist · Postdoctoral Researcher</p>
+          <!-- EDIT: ONE-LINE TAGLINE (optional — delete this line if you don't want it) -->
+          <p class="tagline">I build open tools that help communities forecast and prepare for river floods.</p>
+        </div>
+      </div>
+
+      <!-- NAVIGATION MENU
+           Each line links to a section further down the page.
+           The part after # must match the section's id="..." exactly.
+           To remove a menu item, delete its whole <li>...</li> line. -->
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#awards">Awards</a></li>
+          <li><a href="#cv">CV</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- ============================================================
+         SECTION: ABOUT ME
+         ============================================================ -->
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About me</h2>
+      <!-- EDIT: YOUR BIOGRAPHY. Each <p>...</p> is one paragraph. -->
+      <p>
+        I am a postdoctoral researcher at the Lakeshore Institute of Technology, where I study how
+        machine learning and open data can make river flood forecasts faster and more reliable.
+        My work sits between hydrology, statistics and software engineering.
+      </p>
+      <p>
+        Before my doctorate I spent two years as a data analyst for a regional water authority,
+        which taught me to care about tools that people outside research can actually use.
+        Outside work I volunteer with a local river clean-up group and teach introductory coding workshops.
+      </p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: EDUCATION
+         To add a degree: copy one whole <div class="entry"> ... </div>
+         block and paste it directly above or below another one.
+         ============================================================ -->
+    <section id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+
+      <!-- EDIT: DEGREE 1 -->
+      <div class="entry">
+        <h3>PhD in Environmental Engineering</h3>
+        <p class="meta">Northbridge University · 2019 – 2023</p>
+        <p>Thesis: <em>Learning from sparse river gauges: data-driven flood forecasting for ungauged catchments.</em></p>
+      </div>
+
+      <!-- EDIT: DEGREE 2 -->
+      <div class="entry">
+        <h3>MSc in Applied Statistics</h3>
+        <p class="meta">University of Westmere · 2015 – 2016</p>
+      </div>
+
+      <!-- EDIT: DEGREE 3 -->
+      <div class="entry">
+        <h3>BSc in Civil Engineering</h3>
+        <p class="meta">University of Westmere · 2011 – 2015</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: RESEARCH INTERESTS
+         Each <li>...</li> is one bullet point.
+         ============================================================ -->
+    <section id="research" aria-labelledby="research-heading">
+      <h2 id="research-heading">Research interests</h2>
+      <!-- EDIT: YOUR RESEARCH INTERESTS -->
+      <ul>
+        <li>Flood forecasting with machine learning</li>
+        <li>Uncertainty quantification for environmental models</li>
+        <li>Open, reproducible climate and hydrology data pipelines</li>
+        <li>Communicating risk to non-specialist audiences</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: PUBLICATIONS
+         Each publication is one <li> ... </li> block (4 lines).
+         Newest first is the usual order.
+         ============================================================ -->
+    <section id="publications" aria-labelledby="publications-heading">
+      <h2 id="publications-heading">Publications</h2>
+      <ol class="publications" reversed>
+
+        <!-- EDIT: PUBLICATION 1 -->
+        <li>
+          <strong>Tensfield, M.</strong>, Oduya, K., &amp; Brandt, L. (2025).
+          Graph neural networks for flood forecasting in sparsely gauged river basins.
+          <span class="venue">Journal of Hydroinformatic Methods</span>, 12(3), 201–219.
+          <!-- OPTIONAL LINK: to add a link to the paper, put it here, for example:
+               <a href="https://doi.org/YOUR-DOI">DOI</a>  -->
+        </li>
+
+        <!-- EDIT: PUBLICATION 2 -->
+        <li>
+          <strong>Tensfield, M.</strong>, &amp; Varga, P. (2024).
+          Calibrated uncertainty for data-driven streamflow models.
+          <span class="venue">Water Systems Letters</span>, 8, 45–58.
+        </li>
+
+        <!-- EDIT: PUBLICATION 3 -->
+        <li>
+          Oduya, K., <strong>Tensfield, M.</strong>, &amp; Halloran, S. (2023).
+          An open benchmark dataset for regional flood prediction.
+          <span class="venue">Proceedings of the Workshop on Open Environmental Data</span>, 33–40.
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- ============================================================
+         SECTION: PROFESSIONAL EXPERIENCE
+         Same structure as Education: one <div class="entry"> per job.
+         ============================================================ -->
+    <section id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Professional experience</h2>
+
+      <!-- EDIT: JOB 1 -->
+      <div class="entry">
+        <h3>Postdoctoral Researcher</h3>
+        <p class="meta">Lakeshore Institute of Technology · 2023 – present</p>
+        <p>Lead the development of an open-source flood forecasting toolkit used by three regional agencies. Supervise two master's students.</p>
+      </div>
+
+      <!-- EDIT: JOB 2 -->
+      <div class="entry">
+        <h3>Graduate Research Assistant</h3>
+        <p class="meta">Northbridge University · 2019 – 2023</p>
+        <p>Built forecasting models for 40 river catchments and taught the undergraduate course "Data Analysis for Engineers".</p>
+      </div>
+
+      <!-- EDIT: JOB 3 -->
+      <div class="entry">
+        <h3>Data Analyst</h3>
+        <p class="meta">Westmere Regional Water Authority · 2016 – 2018</p>
+        <p>Automated weekly water-quality reporting, cutting preparation time from two days to two hours.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: PROJECTS
+         Each project is one <article class="card"> ... </article> block.
+         ============================================================ -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <div class="card-grid">
+
+        <!-- EDIT: PROJECT 1 -->
+        <article class="card">
+          <h3>RiverCast Toolkit</h3>
+          <p>An open-source toolkit that turns public rain and river-level data into 72-hour flood forecasts.</p>
+          <p class="meta">Python · Machine learning · Open data</p>
+          <!-- OPTIONAL LINK: <a href="https://github.com/USERNAME/rivercast">View code</a> -->
+        </article>
+
+        <!-- EDIT: PROJECT 2 -->
+        <article class="card">
+          <h3>Open Flood Benchmark</h3>
+          <p>A cleaned, documented dataset of 15 years of river measurements for comparing forecasting methods.</p>
+          <p class="meta">Data curation · Reproducibility</p>
+        </article>
+
+        <!-- EDIT: PROJECT 3 -->
+        <article class="card">
+          <h3>Community Flood Map Workshop</h3>
+          <p>A half-day workshop teaching residents to read flood-risk maps, run with a local library.</p>
+          <p class="meta">Outreach · Science communication</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: SKILLS
+         Each <li>...</li> inside a list becomes one small "tag".
+         ============================================================ -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+
+      <!-- EDIT: SKILL GROUP 1 -->
+      <h3>Technical</h3>
+      <ul class="tag-list">
+        <li>Python</li>
+        <li>R</li>
+        <li>SQL</li>
+        <li>Machine learning</li>
+        <li>Geographic information systems (GIS)</li>
+      </ul>
+
+      <!-- EDIT: SKILL GROUP 2 -->
+      <h3>Professional</h3>
+      <ul class="tag-list">
+        <li>Teaching &amp; mentoring</li>
+        <li>Grant writing</li>
+        <li>Public speaking</li>
+      </ul>
+
+      <!-- EDIT: SKILL GROUP 3 -->
+      <h3>Languages</h3>
+      <ul class="tag-list">
+        <li>English (native)</li>
+        <li>Spanish (professional)</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: AWARDS AND CERTIFICATIONS
+         ============================================================ -->
+    <section id="awards" aria-labelledby="awards-heading">
+      <h2 id="awards-heading">Awards and certifications</h2>
+      <!-- EDIT: YOUR AWARDS. Format: <li><strong>Year</strong> — Name, Organisation</li> -->
+      <ul>
+        <li><strong>2025</strong> — Early Career Open Science Award, Society for Fictional Hydrology</li>
+        <li><strong>2023</strong> — Best Doctoral Thesis Prize, Northbridge University</li>
+        <li><strong>2022</strong> — Certified Instructor, Example Coding Workshops Foundation</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: CV DOWNLOAD
+         The button opens the file "cv.pdf" stored next to index.html.
+         Easiest way to update: upload your own PDF named exactly cv.pdf
+         (it replaces the sample). No change to this file is needed.
+         ============================================================ -->
+    <section id="cv" aria-labelledby="cv-heading">
+      <h2 id="cv-heading">Curriculum vitae</h2>
+      <!-- EDIT: SENTENCE ABOVE THE BUTTON -->
+      <p>A full CV with all publications, talks and teaching is available as a PDF.</p>
+      <a class="button" href="cv.pdf" download>Download CV (PDF)</a>
+    </section>
+
+    <!-- ============================================================
+         SECTION: CONTACT AND PROFILE LINKS
+         Email works with a "mailto:" link: clicking it opens the
+         visitor's own email program. (A static website cannot
+         process a contact form by itself, so there is no form here.)
+         ============================================================ -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p>I am happy to hear about collaborations, speaking invitations and student projects.</p>
+
+      <!-- EDIT: YOUR EMAIL — change it in BOTH places on the next line
+           (after "mailto:" and between > and <) -->
+      <p><a class="button" href="mailto:maya.tensfield@example.com">Email me</a>
+         <span>maya.tensfield@example.com</span></p>
+
+      <!-- EDIT: OPTIONAL WORK ADDRESS — use an office/department address, never your home address.
+           Delete this <p>...</p> if you don't want it. -->
+      <p>Department of Environmental Engineering, Lakeshore Institute of Technology (fictional)</p>
+
+      <h3>Find me online</h3>
+      <!-- EDIT: PROFILE LINKS
+           Each link currently goes to the website's home page as a safe placeholder.
+           Replace the address inside href="..." with YOUR profile address, e.g.
+             GitHub:   https://github.com/USERNAME
+             LinkedIn: https://www.linkedin.com/in/YOUR-NAME
+           To remove a link, delete its whole <li>...</li> line. -->
+      <ul class="link-list">
+        <li><a href="https://github.com/">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+        <li><a href="https://orcid.org/">ORCID</a></li>
+        <li><a href="https://scholar.google.com/">Google Scholar</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <!-- EDIT: FOOTER TEXT -->
+      <p>© 2026 Maya Tensfield (fictional sample). Built with GitHub Pages.</p>
+    </div>
+  </footer>
+</body>
+</html>
